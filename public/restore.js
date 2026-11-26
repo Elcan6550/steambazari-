@@ -101,14 +101,26 @@ function sbEnsureUI() {
 }
 
 /* ------------------------------------------------------------------
-   SƏHİFƏ / GÖRÜNÜŞ KEÇİDLƏRİ (qa-view-u da gizlədən versiya)
+   SƏHİFƏ / GÖRÜNÜŞ KEÇİDLƏRİ (qa-view və xbox-view daxil bütün bölmələr)
 ------------------------------------------------------------------ */
-var SB_VIEWS = ['home-view', 'playstation-view', 'online-view', 'change-info-view', 'digital-view', 'qa-view'];
+var SB_VIEWS = ['home-view', 'playstation-view', 'online-view', 'change-info-view', 'digital-view', 'xbox-view', 'qa-view'];
 
 function sbShowOnly(targetId) {
+    var t = document.getElementById('game-soundtrack');
+    if (t) {
+        try { t.pause(); } catch(e) {}
+    }
     for (var i = 0; i < SB_VIEWS.length; i++) {
         var el = sbId(SB_VIEWS[i]);
         if (el) el.style.display = (SB_VIEWS[i] === targetId) ? 'block' : 'none';
+    }
+    var allViews = document.querySelectorAll('[id$="-view"]');
+    for (var j = 0; j < allViews.length; j++) {
+        if (allViews[j].id !== targetId) {
+            allViews[j].style.display = 'none';
+        } else {
+            allViews[j].style.display = 'block';
+        }
     }
     window.scrollTo(0, 0);
 }
@@ -133,12 +145,25 @@ function showDigital(event) {
     if (event && typeof event.preventDefault === 'function') event.preventDefault();
     sbShowOnly('digital-view');
 }
+function showXbox(event) {
+    if (event && typeof event.preventDefault === 'function') event.preventDefault();
+    sbShowOnly('xbox-view');
+}
 function faqAc(event) {
     if (event && typeof event.preventDefault === 'function') event.preventDefault();
     sbShowOnly('qa-view');
     sbYukleFAQ();
     sbYukleQA();
 }
+
+window.showHome = showHome;
+window.showPlaystation = showPlaystation;
+window.showOnline = showOnline;
+window.showChangeInfo = showChangeInfo;
+window.showDigital = showDigital;
+window.showXbox = showXbox;
+window.faqAc = faqAc;
+
 
 /* ------------------------------------------------------------------
    PROFİL AÇILAN MENYUSU
@@ -334,7 +359,7 @@ function gosterOyunInfo(card) {
         '<div class="game-info-body">' +
         '<h3>' + sbEsc(title) + '</h3>' +
         (chips ? '<div class="game-info-meta">' + chips + '</div>' : '') +
-        (desc ? '<p class="game-info-description">' + sbEsc(desc) + '</p>' : '') +
+        (desc ? '<div class="game-info-desc-wrap"><p class="game-info-description game-info-desc" id="infoDescText">' + sbEsc(desc) + '</p>' + (desc.length > 110 ? '<button type="button" class="btn-desc-more-toggle" onclick="sbToggleDesc(this)"><i class="fas fa-chevron-down"></i> Daha çox</button>' : '') + '</div>' : '') +
         actionBtns +
         '</div></div></div>';
     _sbInfoOverlay.dataset.title = title;
@@ -361,7 +386,7 @@ function birbasaSifarisFromInfo() {
     var uu = localStorage.getItem('sb_current_user');
     var uname = '';
     try { uname = JSON.parse(uu).username; } catch(e) {}
-    var msg = 'Salam, SteamBazari.az saytından sifariş etmək istəyirəm:\n\n' +
+    var msg = 'Salam, SteamStore saytından sifariş etmək istəyirəm:\n\n' +
               '🎮 Oyun: ' + title + '\n' +
               '💰 Qiymət: ' + price;
     if (uname) {
@@ -388,16 +413,16 @@ function setupSteamGameInfo() {
         }
     });
 
-    // 2. HOVER (MOUSEOVER): Kartın üzərinə gələndə mahnını dərhal oxutmağa başlayır
+    // 2. HOVER (MOUSEOVER): Kartın və ya FC 27 bannerinin üzərinə gələndə mahnını dərhal oxutmağa başlayır
     document.addEventListener('mouseover', function (e) {
         var t = e.target;
-        while (t && t !== document && !(t.classList && t.classList.contains('game-card'))) t = t.parentNode;
-        if (t && t !== document && t.classList && t.classList.contains('game-card')) {
+        while (t && t !== document && !(t.classList && (t.classList.contains('game-card') || t.classList.contains('fc27-inpage-banner')))) t = t.parentNode;
+        if (t && t !== document && t.classList && (t.classList.contains('game-card') || t.classList.contains('fc27-inpage-banner'))) {
             if (t === _sbCurrentHoverCard) return;
             _sbCurrentHoverCard = t;
             clearTimeout(_sbHoverSoundTimer);
             _sbHoverSoundTimer = setTimeout(function () {
-                var modal = document.querySelector('.game-info-modal.active');
+                var modal = document.querySelector('.game-info-modal.active') || document.querySelector('.fc27-modal-overlay.active') || document.querySelector('.gta6-modal-overlay.active') || document.querySelector('.cod-modal-overlay.active') || document.querySelector('.phantom-modal-overlay.active') || document.querySelector('.fm27-modal-overlay.active');
                 if (!modal) {
                     sbPlayCardSound(t, false);
                 }
@@ -408,8 +433,8 @@ function setupSteamGameInfo() {
     // 3. LEAVE (MOUSEOUT): Kartın üzərindən kursor çıxanda mahnını dayandırır (əgər modal açıq deyilsə)
     document.addEventListener('mouseout', function (e) {
         var t = e.target;
-        while (t && t !== document && !(t.classList && t.classList.contains('game-card'))) t = t.parentNode;
-        if (t && t !== document && t.classList && t.classList.contains('game-card')) {
+        while (t && t !== document && !(t.classList && (t.classList.contains('game-card') || t.classList.contains('fc27-inpage-banner')))) t = t.parentNode;
+        if (t && t !== document && t.classList && (t.classList.contains('game-card') || t.classList.contains('fc27-inpage-banner'))) {
             var rel = e.relatedTarget;
             while (rel && rel !== document && rel !== t) rel = rel.parentNode;
             if (rel === t) return; // Hələ də kartın içindədir
@@ -417,7 +442,7 @@ function setupSteamGameInfo() {
                 _sbCurrentHoverCard = null;
             }
             clearTimeout(_sbHoverSoundTimer);
-            var modal = document.querySelector('.game-info-modal.active');
+            var modal = document.querySelector('.game-info-modal.active') || document.querySelector('.fc27-modal-overlay.active') || document.querySelector('.gta6-modal-overlay.active') || document.querySelector('.cod-modal-overlay.active') || document.querySelector('.phantom-modal-overlay.active') || document.querySelector('.fm27-modal-overlay.active');
             if (!modal) {
                 sbStopMusic();
             }
@@ -428,19 +453,97 @@ function setupSteamGameInfo() {
     var unlockAudio = function () {
         var track = document.getElementById('game-soundtrack');
         if (track) {
-            track.volume = 0.5;
+            track.muted = false;
+            track.volume = 0.55;
+            var gtaModal = document.querySelector('.gta6-modal-overlay.active');
+            if (gtaModal && window.Gta6Manager) {
+                window.Gta6Manager.playSoundtrack();
+            }
         }
-        ['click', 'touchstart', 'pointerdown', 'keydown'].forEach(function (evt) {
-            document.removeEventListener(evt, unlockAudio);
+        ['click', 'touchend', 'pointerdown', 'keydown'].forEach(function (evt) {
+            document.removeEventListener(evt, unlockAudio, true);
+            window.removeEventListener(evt, unlockAudio, true);
         });
     };
-    ['click', 'touchstart', 'pointerdown', 'keydown'].forEach(function (evt) {
-        document.addEventListener(evt, unlockAudio, { passive: true, once: true });
+    ['click', 'touchend', 'pointerdown', 'keydown'].forEach(function (evt) {
+        document.addEventListener(evt, unlockAudio, { capture: true, once: true });
+        window.addEventListener(evt, unlockAudio, { capture: true, once: true });
     });
 }
 
 function sbPlayCardSound(card, playClick) {
     try {
+        var track = document.getElementById('game-soundtrack');
+        if (!track) {
+            track = document.createElement('audio');
+            track.id = 'game-soundtrack';
+            track.preload = 'auto';
+            track.style.display = 'none';
+            document.body.appendChild(track);
+        }
+        track.muted = false;
+
+        // Əgər GTA 6 banneri üzərindəyiksə
+        if (card.classList && card.classList.contains('gta6-bundle-card')) {
+            var decodedSrcGta = decodeURIComponent(track.getAttribute('src') || '');
+            if (!decodedSrcGta.includes('gta6_soundtrack.mp3')) {
+                track.src = 'gta6_soundtrack.mp3';
+            }
+            track.volume = 0.55;
+            sbStartTrack(track, 10);
+            if (window.Gta6Manager && typeof window.Gta6Manager.updateUI === 'function') {
+                window.Gta6Manager.isPlaying = true;
+                window.Gta6Manager.updateUI();
+            }
+            return;
+        }
+
+        // Əgər FM 27 banneri üzərindəyiksə
+        if (card.classList && card.classList.contains('fm27-bundle-card')) {
+            var decodedSrcFm = decodeURIComponent(track.getAttribute('src') || '');
+            if (!decodedSrcFm.includes('fm27_soundtrack.mp3')) {
+                track.src = 'fm27_soundtrack.mp3';
+            }
+            track.volume = 0.5;
+            sbStartTrack(track, 0);
+            if (window.Fm27Manager && typeof window.Fm27Manager.updateUI === 'function') {
+                window.Fm27Manager.isPlaying = true;
+                window.Fm27Manager.updateUI();
+            }
+            return;
+        }
+
+        // Əgər FC 27 banneri üzərindəyiksə
+        if (card.classList && card.classList.contains('fc27-inpage-banner')) {
+            var decodedSrcBanner = decodeURIComponent(track.getAttribute('src') || '');
+            if (!decodedSrcBanner.includes('fc27_soundtrack.mp3')) {
+                track.src = 'fc27_soundtrack.mp3';
+            }
+            track.volume = 0.5;
+            sbStartTrack(track, 0);
+            if (window.Fc27Manager && typeof window.Fc27Manager.updateUI === 'function') {
+                window.Fc27Manager.isPlaying = true;
+                window.Fc27Manager.updateUI();
+            }
+            return;
+        }
+
+        // Əgər Phantom Blade banneri üzərindəyiksə
+        if (card.classList && (card.classList.contains('phantom-bundle-card') || card.classList.contains('phantom-inpage-banner'))) {
+            var decodedSrcPh = decodeURIComponent(track.getAttribute('src') || '');
+            if (!decodedSrcPh.includes('phantom_soundtrack.mp3')) {
+                track.src = 'phantom_soundtrack.mp3';
+            }
+            track.volume = 0.55;
+            track.muted = false;
+            sbStartTrack(track, 0);
+            if (window.PhantomManager && typeof window.PhantomManager.updateUI === 'function') {
+                window.PhantomManager.isPlaying = true;
+                window.PhantomManager.updateUI();
+            }
+            return;
+        }
+
         var img = card.querySelector('img');
         if (!img) return;
         var src = img.getAttribute('src') || '';
@@ -458,15 +561,6 @@ function sbPlayCardSound(card, playClick) {
             }
         }
 
-        var track = document.getElementById('game-soundtrack');
-        if (!track) {
-            track = document.createElement('audio');
-            track.id = 'game-soundtrack';
-            track.preload = 'auto';
-            track.style.display = 'none';
-            document.body.appendChild(track);
-        }
-
         var mapped = sbSoundtrackMap[base];
         if (mapped === null) return;
         var mp3;
@@ -482,12 +576,18 @@ function sbPlayCardSound(card, playClick) {
         track.volume = 0.5;
         var st = (sbSoundtrackStart[base] !== undefined ? sbSoundtrackStart[base] : sbSoundtrackStart[mp3]) || 0;
         sbStartTrack(track, st);
+
+        if (window.Fc27Manager && typeof window.Fc27Manager.updateUI === 'function') {
+            window.Fc27Manager.isPlaying = (base === 'fc27');
+            window.Fc27Manager.updateUI();
+        }
     } catch (e) { }
 }
 
 function sbStartTrack(track, startSec) {
     try {
-        track.volume = 0.5;
+        track.muted = false;
+        track.volume = 0.55;
         if (startSec > 0 && track.readyState >= 1) {
             track.currentTime = startSec;
         }
@@ -501,7 +601,9 @@ function sbStartTrack(track, startSec) {
     if (startSec > 0) {
         var onMeta = function () {
             track.removeEventListener('loadedmetadata', onMeta);
-            try { track.currentTime = startSec; } catch (e) { }
+            try { 
+                if (track.currentTime < startSec) track.currentTime = startSec;
+            } catch (e) { }
         };
         track.addEventListener('loadedmetadata', onMeta);
     }
@@ -515,10 +617,33 @@ function sbStopMusic() {
             t.currentTime = 0;
         }
     } catch (e) { }
+    if (window.Gta6Manager && typeof window.Gta6Manager.updateUI === 'function') {
+        window.Gta6Manager.isPlaying = false;
+        window.Gta6Manager.updateUI();
+    }
+    if (window.Fc27Manager && typeof window.Fc27Manager.updateUI === 'function') {
+        window.Fc27Manager.isPlaying = false;
+        window.Fc27Manager.updateUI();
+    }
+    if (window.CodManager && typeof window.CodManager.updateUI === 'function') {
+        window.CodManager.isPlaying = false;
+        window.CodManager.updateUI();
+    }
+    if (window.PhantomManager && typeof window.PhantomManager.updateUI === 'function') {
+        window.PhantomManager.isPlaying = false;
+        window.PhantomManager.updateUI();
+    }
+    if (window.Fm27Manager && typeof window.Fm27Manager.updateUI === 'function') {
+        window.Fm27Manager.isPlaying = false;
+        window.Fm27Manager.updateUI();
+    }
 }
 
 var sbSoundtrackStart = {
     /* Saniyələrlə: şəkil adı və ya mp3 adı -> başlanğıc saniyə */
+    "gta6": 10,
+    "gta6_ultimate": 10,
+    "gta6_soundtrack.mp3": 10,
     "ggta5_soundtrack.mp3": 29,
     "rdr2_soundtrack.mp3": 33,
     "last_of_us_soundtrack.mp3": 18,
@@ -543,6 +668,14 @@ var sbSoundtrackStart = {
 };
 
 var sbSoundtrackMap = {
+    "gta6": "gta6_soundtrack.mp3",
+    "gta6_ultimate": "gta6_soundtrack.mp3",
+    "fm27": "fm27_soundtrack.mp3",
+    "football_manager_27": "fm27_soundtrack.mp3",
+    "phantom_blade_zero": "phantom_soundtrack.mp3",
+    "phantom_blade_zero_bg": "phantom_soundtrack.mp3",
+    "cod_mw_spotlight": "cod_spotlight_soundtrack.mp3",
+    "fc27": "fc27_soundtrack.mp3",
     "Pragmata_cover": "pragmata_soundtrack.mp3",
     "crimson-desert-191ki": "crimson_soundtrack.mp3",
     "Silent_Hill_2_remake_cover": "silent_hill_2_soundtrack.mp3",
@@ -810,7 +943,7 @@ function sbYukleQA() {
                 '<span style="color:rgba(255,255,255,0.35);font-size:11px;">' + sbEsc(sbFmt(it.createdAt)) + '</span></div>' +
                 '<div style="color:#fff;font-size:13px;margin-top:6px;">' + sbEsc(it.question) + '</div>' +
                 (it.answer ? '<div style="color:rgba(255,255,255,0.75);font-size:13px;margin-top:8px;border-left:2px solid rgba(0,210,255,0.5);padding-left:10px;">' +
-                    '<span style="color:#ffd700;font-size:11px;font-weight:700;">👑 SteamBazari cavabı:</span><br>' + sbEsc(it.answer) + '</div>' : '') +
+                    '<span style="color:#ffd700;font-size:11px;font-weight:700;">👑 SteamStore cavabı:</span><br>' + sbEsc(it.answer) + '</div>' : '') +
                 '</div>';
         });
         list.innerHTML = h;
@@ -973,7 +1106,7 @@ function sbYukleTestimonials() {
                 (it.product ? '<div style="color:#00d2ff;font-size:12px;"><i class="fas fa-shopping-bag"></i> ' + sbEsc(it.product) + '</div>' : '') +
                 '<p style="color:rgba(255,255,255,0.85);font-size:13px;line-height:1.6;margin:0;">' + sbEsc(it.text) + '</p>' +
                 (it.reply ? '<div style="border-left:2px solid rgba(0,210,255,0.5);padding-left:10px;font-size:12px;color:rgba(255,255,255,0.65);">' +
-                    '<span style="color:#ffd700;font-weight:700;">👑 SteamBazari:</span> ' + sbEsc(it.reply) + '</div>' : '') +
+                    '<span style="color:#ffd700;font-weight:700;">👑 SteamStore:</span> ' + sbEsc(it.reply) + '</div>' : '') +
                 (it.date ? '<span style="color:rgba(255,255,255,0.3);font-size:11px;">' + sbEsc(sbFmt(it.date)) + '</span>' : '') +
                 '</div>';
         });
@@ -1315,6 +1448,313 @@ function adminUserDetailGoster(key) {
 }
 
 /* ------------------------------------------------------------------
+   MOBİL İNTERFEYS VƏ ERQONOMİKA (MOBILE UX & LAYOUT CONTROLLER)
+   ------------------------------------------------------------------ */
+
+function sbToggleDesc(btn) {
+    var p = document.getElementById('infoDescText');
+    if (!p) return;
+    var expanded = p.classList.toggle('expanded');
+    if (btn) {
+        btn.innerHTML = expanded ? '<i class="fas fa-chevron-up"></i> Daha az' : '<i class="fas fa-chevron-down"></i> Daha çox';
+    }
+}
+
+function toggleMobileDrawer(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    var drawer = document.getElementById('mobileDrawer');
+    var overlay = document.getElementById('mobileDrawerOverlay');
+    if (!drawer || !overlay) return;
+    var isOpen = drawer.classList.contains('active');
+    if (isOpen) {
+        closeMobileDrawer();
+    } else {
+        drawer.classList.add('active');
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        sbSyncDrawerUser();
+    }
+}
+
+function closeMobileDrawer() {
+    var drawer = document.getElementById('mobileDrawer');
+    var overlay = document.getElementById('mobileDrawerOverlay');
+    if (drawer) drawer.classList.remove('active');
+    if (overlay) overlay.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function mobileUserBtnClick(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    var uu = localStorage.getItem('sb_current_user');
+    if (uu) {
+        toggleMobileDrawer(e);
+    } else {
+        if (typeof girisAc === 'function') girisAc();
+    }
+}
+
+function sbSyncDrawerUser() {
+    var uu = localStorage.getItem('sb_current_user');
+    var user = null;
+    try { if (uu) user = JSON.parse(uu); } catch (e) {}
+    
+    var guestBox = document.getElementById('drawerGuestActions');
+    var userBox = document.getElementById('drawerUserInfo');
+    var userNameEl = document.getElementById('drawerUserName');
+    var userRoleEl = document.getElementById('drawerUserRole');
+    var logoutBtn = document.getElementById('drawerLogoutBtn');
+    var adminSec = document.getElementById('drawerAdminSection');
+    var drawerCartBadge = document.getElementById('drawerCartBadge');
+    var headerBadge = document.getElementById('cartBadge');
+    
+    if (drawerCartBadge && headerBadge) {
+        drawerCartBadge.textContent = headerBadge.textContent || '0';
+    }
+    
+    var admin = (typeof isAdmin === 'function') ? isAdmin() : false;
+    if (adminSec) adminSec.style.display = admin ? 'block' : 'none';
+    
+    if (user && user.username) {
+        if (guestBox) guestBox.style.display = 'none';
+        if (userBox) userBox.style.display = 'flex';
+        if (userNameEl) userNameEl.textContent = user.username;
+        if (userRoleEl) userRoleEl.textContent = admin ? '👑 Admin' : 'Müştəri';
+        if (logoutBtn) logoutBtn.style.display = 'flex';
+    } else {
+        if (guestBox) guestBox.style.display = 'flex';
+        if (userBox) userBox.style.display = 'none';
+        if (logoutBtn) logoutBtn.style.display = 'none';
+    }
+
+    var mobileUserBtn = document.getElementById('mobileUserQuickBtn');
+    if (mobileUserBtn) {
+        if (user && user.username) {
+            mobileUserBtn.classList.add('logged-in');
+            mobileUserBtn.title = user.username;
+        } else {
+            mobileUserBtn.classList.remove('logged-in');
+            mobileUserBtn.title = 'Hesab';
+        }
+    }
+}
+
+// Safe stubs for removed Wheel & Redeem code features
+window.carxAc = function() {};
+window.redeemAc = function() {};
+window.adminCodesAc = function() {};
+
+function filterCategoryMobile(cat, e) {
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    
+    var chips = document.querySelectorAll('#ctaHome .btn');
+    chips.forEach(function (c) { c.classList.remove('active'); });
+    
+    var targetChip = null;
+    if (cat === 'all') targetChip = document.getElementById('chipAll');
+    else if (cat === 'steam') targetChip = document.getElementById('chipSteam');
+    else if (cat === 'playstation') targetChip = document.getElementById('chipPlaystation');
+    else if (cat === 'online') targetChip = document.getElementById('chipOnline');
+    else if (cat === 'change-info') targetChip = document.getElementById('chipChangeInfo');
+    else if (cat === 'digital') targetChip = document.getElementById('chipDigital');
+    else if (cat === 'xbox') targetChip = document.getElementById('chipXbox');
+    if (targetChip) targetChip.classList.add('active');
+    
+    if (cat === 'all' || cat === 'steam') {
+        showHome(e);
+        if (cat === 'steam') {
+            var ozel = document.querySelector('.ozel-oyunlar');
+            if (ozel) {
+                var yOffset = -70;
+                var y = ozel.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                window.scrollTo({ top: y, behavior: 'smooth' });
+            }
+        }
+    } else if (cat === 'playstation') {
+        showPlaystation(e);
+    } else if (cat === 'online') {
+        showOnline(e);
+    } else if (cat === 'change-info') {
+        showChangeInfo(e);
+    } else if (cat === 'digital') {
+        showDigital(e);
+    } else if (cat === 'xbox') {
+        showXbox(e);
+    }
+}
+
+function heroGoToSlide(index) {
+    var grid = document.querySelector('#spotlightDealsWrapper .bundle-cards-grid.trio-grid-podium');
+    if (!grid) return;
+    var cards = grid.querySelectorAll('.bundle-card-trio');
+    if (cards[index]) {
+        cards[index].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+    sbUpdateHeroDots(index);
+}
+
+function sbUpdateHeroDots(activeIndex) {
+    var dots = document.querySelectorAll('#heroDots .hero-dot');
+    dots.forEach(function (dot, i) {
+        if (i === activeIndex) dot.classList.add('active');
+        else dot.classList.remove('active');
+    });
+}
+
+function sbInitHeroSlider() {
+    var grid = document.querySelector('#spotlightDealsWrapper .bundle-cards-grid.trio-grid-podium');
+    if (!grid) return;
+    grid.addEventListener('scroll', function () {
+        var scrollLeft = grid.scrollLeft;
+        var cardWidth = grid.offsetWidth * 0.88;
+        var index = Math.round(scrollLeft / (cardWidth + 12));
+        sbUpdateHeroDots(Math.max(0, Math.min(2, index)));
+    }, { passive: true });
+}
+
+function sbEnhanceCardsForMobile() {
+    var cards = document.querySelectorAll('.game-card');
+    cards.forEach(function (card) {
+        if (card.querySelector('.mobile-card-details')) return;
+        
+        var img = card.querySelector('img') || card.querySelector('video');
+        var title = '';
+        var imageSrc = '';
+        if (img) {
+            title = (img.getAttribute('alt') || '').trim();
+            imageSrc = img.getAttribute('src') || '';
+        }
+        var h4 = card.querySelector('.digital-hover-layer h4');
+        if (h4 && h4.textContent.trim()) title = h4.textContent.trim();
+        if (!title) return;
+        
+        // Wrap img in .game-card-img-wrap if not already wrapped
+        if (img && !img.parentElement.classList.contains('game-card-img-wrap')) {
+            var wrap = document.createElement('div');
+            wrap.className = 'game-card-img-wrap';
+            img.parentNode.insertBefore(wrap, img);
+            wrap.appendChild(img);
+            
+            var badgeText = '';
+            var pLower = title.toLowerCase();
+            if (pLower.indexOf('silent hill') >= 0 || pLower.indexOf('reanimal') >= 0 || pLower.indexOf('gta') >= 0) {
+                badgeText = 'YENİ';
+            } else if (pLower.indexOf('resident evil') >= 0 || pLower.indexOf('alan wake') >= 0 || pLower.indexOf('dying light') >= 0) {
+                badgeText = '-60%';
+            } else {
+                badgeText = '-50%';
+            }
+            if (badgeText) {
+                var badgeEl = document.createElement('span');
+                badgeEl.className = 'm-card-badge' + (badgeText === 'YENİ' ? ' badge-new' : '');
+                badgeEl.textContent = badgeText;
+                wrap.appendChild(badgeEl);
+            }
+        }
+        
+        // Determine platform subtitle
+        var platform = 'Steam hesabı';
+        var closestView = card.closest('[id$="-view"]');
+        if (closestView) {
+            if (closestView.id === 'playstation-view') platform = 'PlayStation 4/5';
+            else if (closestView.id === 'online-view') platform = 'Online PC hesabı';
+            else if (closestView.id === 'change-info-view') platform = 'Məlumatı dəyişən';
+            else if (closestView.id === 'digital-view') platform = 'Rəqəmsal lisenziya';
+            else if (closestView.id === 'xbox-view') platform = 'Xbox Series X/S';
+        }
+        
+        // Determine price
+        var price = sbCardPrice(card) || '5.99 AZN';
+        
+        // Create .mobile-card-details
+        var details = document.createElement('div');
+        details.className = 'mobile-card-details';
+        details.innerHTML =
+            '<div class="m-card-title">' + sbEsc(title) + '</div>' +
+            '<div class="m-card-platform">' + sbEsc(platform) + '</div>' +
+            '<div class="m-card-bottom-row">' +
+                '<div class="m-card-price-wrap">' +
+                    '<span class="m-card-new-price">' + sbEsc(price) + '</span>' +
+                '</div>' +
+                '<button type="button" class="m-card-quick-btn" onclick="event.stopPropagation(); sbQuickAddGame(this)" aria-label="Səbətə əlavə et">' +
+                    '<i class="fas fa-cart-plus"></i>' +
+                '</button>' +
+            '</div>';
+        card.appendChild(details);
+    });
+}
+
+function sbQuickAddGame(btn) {
+    var card = btn.closest('.game-card');
+    if (!card) return;
+    var img = card.querySelector('img') || card.querySelector('video');
+    var title = img ? (img.getAttribute('alt') || '').trim() : '';
+    var h4 = card.querySelector('.digital-hover-layer h4') || card.querySelector('.m-card-title');
+    if (h4 && h4.textContent.trim()) title = h4.textContent.trim();
+    var price = sbCardPrice(card) || '5.99 AZN';
+    var image = img ? (img.getAttribute('src') || '') : '';
+    
+    if (typeof sbRequireLogin === 'function' && !sbRequireLogin()) return;
+    
+    window._cartCurrentItem = {
+        title: title,
+        price: price,
+        image: image
+    };
+    
+    if (typeof sebeteElaveEt === 'function') {
+        sebeteElaveEt();
+    }
+    
+    try {
+        var s = document.getElementById('clickSound');
+        if (s) { s.currentTime = 0; s.volume = 0.5; s.play().catch(function(){}); }
+    } catch(e) {}
+}
+
+function sbInitCategoryPagination() {
+    var categories = document.querySelectorAll('.game-category');
+    categories.forEach(function (cat) {
+        var grid = cat.querySelector('.game-grid');
+        if (!grid) return;
+        var cards = grid.querySelectorAll('.game-card');
+        if (cards.length > 8) {
+            for (var i = 8; i < cards.length; i++) {
+                cards[i].classList.add('m-card-collapsed');
+            }
+            if (!cat.querySelector('.btn-m-load-more')) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'btn-m-load-more';
+                btn.innerHTML = '<i class="fas fa-chevron-down"></i> Daha çox göstər';
+                btn.onclick = function () { sbToggleCategoryMore(this); };
+                cat.appendChild(btn);
+            }
+        }
+    });
+}
+
+function sbToggleCategoryMore(btn) {
+    var cat = btn.closest('.game-category');
+    if (!cat) return;
+    var grid = cat.querySelector('.game-grid');
+    if (!grid) return;
+    var cards = grid.querySelectorAll('.game-card');
+    var isExpanded = btn.classList.toggle('expanded');
+    
+    for (var i = 8; i < cards.length; i++) {
+        if (isExpanded) {
+            cards[i].classList.remove('m-card-collapsed');
+        } else {
+            cards[i].classList.add('m-card-collapsed');
+        }
+    }
+    btn.innerHTML = isExpanded ?
+        '<i class="fas fa-chevron-up"></i> Daha az göstər' :
+        '<i class="fas fa-chevron-down"></i> Daha çox göstər';
+}
+
+/* ------------------------------------------------------------------
    İLKİN YÜKLƏMƏ
 ------------------------------------------------------------------ */
 function sbInit() {
@@ -1322,6 +1762,21 @@ function sbInit() {
     sbRestorePrices();
     sbSyncAdminMenu();
     sbYukleTestimonials();
+    sbEnhanceCardsForMobile();
+    sbInitCategoryPagination();
+    sbInitHeroSlider();
+    sbSyncDrawerUser();
+    
+    var searchInput = document.getElementById('gameSearch');
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            if (this.value.trim().length > 0) {
+                document.body.classList.add('searching');
+            } else {
+                document.body.classList.remove('searching');
+            }
+        });
+    }
 }
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', sbInit);

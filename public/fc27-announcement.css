@@ -1,0 +1,2599 @@
+/* ==========================================================================
+   EA SPORTS FC 27 — EXCLUSIVE LAUNCH ANNOUNCEMENT POPUP
+   SteamBazari Premium Cyber Gaming Aesthetic
+   ========================================================================== */
+
+/* Modal Arxa Fon Qatı */
+.fc27-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 7, 18, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    z-index: 99999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s;
+}
+
+.fc27-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Modal Əsas Kartı */
+.fc27-modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    background: linear-gradient(165deg, rgba(14, 22, 40, 0.98) 0%, rgba(8, 12, 24, 0.99) 100%);
+    border: 1px solid rgba(0, 210, 255, 0.45);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(0, 210, 255, 0.35), 0 0 70px rgba(16, 185, 129, 0.25);
+    border-radius: 20px;
+    overflow: hidden;
+    transform: scale(0.85) translateY(20px);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.fc27-modal-overlay.active .fc27-modal-card {
+    transform: scale(1) translateY(0);
+}
+
+/* Bağlama və Səs Düymələri */
+.fc27-controls-top {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 20;
+}
+
+.fc27-sound-btn, .fc27-close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(14, 20, 36, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    backdrop-filter: blur(8px);
+}
+
+.fc27-sound-btn {
+    color: #10b981;
+    border-color: rgba(16, 185, 129, 0.4);
+}
+
+.fc27-sound-btn:hover {
+    background: rgba(16, 185, 129, 0.25);
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+    transform: scale(1.1);
+}
+
+.fc27-close-btn:hover {
+    background: rgba(239, 68, 68, 0.9);
+    border-color: #ef4444;
+    transform: rotate(90deg) scale(1.1);
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
+}
+
+/* Yuxarı Şəkil / Media Banner (Poster Təqdimatı) */
+.fc27-media-banner {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    background: #020617;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fc27-media-bg-blur {
+    position: absolute;
+    inset: -30px;
+    background-image: url('sekiller/fc27.jpg');
+    background-size: cover;
+    background-position: center top;
+    filter: blur(30px) brightness(0.4);
+    transform: scale(1.15);
+    pointer-events: none;
+}
+
+.fc27-cover-img {
+    position: relative;
+    max-height: 94%;
+    width: auto;
+    object-fit: contain;
+    z-index: 2;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 210, 255, 0.3);
+    transition: transform 0.5s ease;
+}
+
+.fc27-modal-card:hover .fc27-cover-img {
+    transform: scale(1.03);
+}
+
+.fc27-media-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(14, 22, 40, 0.4) 60%, rgba(14, 22, 40, 1) 100%);
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Şəkil Üzərində Badgelər */
+.fc27-media-badge-wrap {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    z-index: 10;
+}
+
+.fc27-hot-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 5px 12px;
+    border-radius: 999px;
+    box-shadow: 0 0 16px rgba(239, 68, 68, 0.7);
+    animation: fc27Pulse 2s infinite ease-in-out;
+}
+
+@keyframes fc27Pulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.7)); }
+    50% { transform: scale(1.05); filter: drop-shadow(0 0 14px rgba(239, 68, 68, 0.95)); }
+}
+
+.fc27-edition-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(16, 185, 129, 0.25);
+    border: 1px solid #10b981;
+    color: #34d399;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 5px 12px;
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+}
+
+/* Modal Mətn Hissəsi */
+.fc27-content-body {
+    padding: 16px 24px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    z-index: 5;
+}
+
+.fc27-tagline-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #00d2ff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.fc27-title {
+    font-family: 'Orbitron', 'Inter', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    text-shadow: 0 0 16px rgba(0, 210, 255, 0.4);
+}
+
+.fc27-lead-text {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #10b981;
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+    margin-top: -3px;
+}
+
+.fc27-desc-text {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    line-height: 1.45;
+}
+
+/* Qiymət Bloku - Zərif və Şəffaf Şüşə Dizaynı */
+.fc27-price-box {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    background: rgba(14, 22, 40, 0.7);
+    border: 1px solid rgba(0, 210, 255, 0.22);
+    border-radius: 12px;
+    padding: 8px 16px;
+    margin: 2px 0;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.fc27-price-left {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.fc27-old-price {
+    font-size: 0.82rem;
+    color: #64748b;
+    text-decoration: line-through;
+    font-weight: 600;
+}
+
+.fc27-new-price {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.fc27-amount {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #ffd700;
+    text-shadow: 0 0 14px rgba(255, 215, 0, 0.5);
+    letter-spacing: 0.02em;
+}
+
+.fc27-currency {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #fef08a;
+}
+
+/* Zərif və Kompakt -60% Endirim Nişanı */
+.fc27-discount-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(239, 68, 68, 0.16);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    color: #ff6b6b;
+    font-family: 'Orbitron', 'Inter', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.25);
+    line-height: 1;
+}
+
+/* Xüsusiyyət Bəndləri */
+.fc27-features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    margin: 2px 0 6px;
+}
+
+.fc27-feat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.fc27-feat-item i {
+    color: #10b981;
+    font-size: 0.9rem;
+}
+
+/* Düymələr Sətri */
+.fc27-actions-row {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.fc27-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 13px 18px;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.45);
+    transition: all 0.25s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.fc27-btn-primary:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 0 30px rgba(34, 197, 94, 0.7);
+    color: #ffffff;
+}
+
+.fc27-btn-cart {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(0, 210, 255, 0.15);
+    border: 1px solid rgba(0, 210, 255, 0.45);
+    color: #00d2ff;
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 13px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.fc27-btn-cart:hover {
+    background: rgba(0, 210, 255, 0.3);
+    border-color: #00d2ff;
+    color: #ffffff;
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Ana Səhifədə Üzən FC27 Bildiriş Düyməsi */
+.fc27-floating-badge {
+    position: fixed;
+    bottom: 84px;
+    left: 20px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(14, 22, 40, 0.95), rgba(8, 12, 24, 0.95));
+    border: 1px solid #10b981;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.45), 0 10px 25px rgba(0, 0, 0, 0.6);
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fc27-floating-badge:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.7);
+    border-color: #34d399;
+}
+
+.fc27-floating-badge .badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 10px #10b981;
+    animation: fc27DotBlink 1.4s infinite;
+}
+
+@keyframes fc27DotBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+@media (max-width: 540px) {
+    .fc27-modal-card {
+        max-width: 95vw;
+        border-radius: 16px;
+        max-height: 92vh;
+        overflow-y: auto;
+    }
+    .fc27-media-banner {
+        height: 220px;
+    }
+    .fc27-content-body {
+        padding: 14px 16px 18px;
+    }
+    .fc27-title {
+        font-size: 1.5rem;
+    }
+    .fc27-amount {
+        font-size: 1.65rem;
+    }
+    .fc27-actions-row {
+        grid-template-columns: 1fr;
+    }
+    .fc27-floating-badge {
+        bottom: 74px;
+        left: 12px;
+        padding: 7px 13px;
+        font-size: 0.75rem;
+    }
+}
+
+/* ==========================================================================
+   EA SPORTS FC 27 — IN-PAGE SHOWCASE BANNER
+   Placed directly between Category Navigation (#endirimBanner) and Bundle Deals
+   ========================================================================== */
+
+.fc27-inpage-banner {
+    position: relative;
+    max-width: 880px;
+    width: 100%;
+    margin: 26px auto 28px auto;
+    background: linear-gradient(135deg, rgba(14, 22, 40, 0.96) 0%, rgba(8, 12, 24, 0.98) 100%);
+    border: 1px solid rgba(0, 210, 255, 0.35);
+    border-radius: 20px;
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.75), 0 0 30px rgba(0, 210, 255, 0.15), 0 0 60px rgba(16, 185, 129, 0.1);
+    overflow: hidden;
+    z-index: 10;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+.fc27-inpage-banner:hover {
+    border-color: rgba(0, 210, 255, 0.65);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.85), 0 0 40px rgba(0, 210, 255, 0.28), 0 0 80px rgba(16, 185, 129, 0.2);
+}
+
+/* Neon Top Beam Animation */
+.fc27-inpage-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #00d2ff, #10b981, #ffd700, #a855f7, #00d2ff);
+    background-size: 200% 100%;
+    animation: fc27BeamMove 4s linear infinite;
+    z-index: 5;
+}
+
+/* Internal 2-Column Grid Layout */
+.fc27-banner-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    align-items: stretch;
+    position: relative;
+    z-index: 2;
+}
+
+/* Left Column: Media / Poster */
+.fc27-banner-media {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, rgba(16, 185, 129, 0.12) 0%, rgba(2, 6, 23, 0.95) 100%);
+    overflow: hidden;
+    padding: 22px;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+}
+
+.fc27-banner-media-bg {
+    position: absolute;
+    inset: -20px;
+    background-image: url('sekiller/fc27.jpg');
+    background-size: cover;
+    background-position: center center;
+    filter: blur(28px) brightness(0.35);
+    transform: scale(1.15);
+    pointer-events: none;
+}
+
+.fc27-banner-poster-wrap {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 240px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75), 0 0 20px rgba(0, 210, 255, 0.35);
+    border: 1px solid rgba(0, 210, 255, 0.4);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.fc27-banner-media:hover .fc27-banner-poster-wrap {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.85), 0 0 30px rgba(0, 210, 255, 0.6);
+}
+
+.fc27-banner-poster {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.fc27-media-float-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 4px 9px;
+    border-radius: 999px;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.7);
+    animation: fc27Pulse 2s infinite ease-in-out;
+}
+
+.fc27-media-zoom-hint {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(14, 20, 36, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #cbd5e1;
+    font-size: 0.68rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+    backdrop-filter: blur(6px);
+}
+
+/* Right Column: Content */
+.fc27-banner-content {
+    padding: 22px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.fc27-banner-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Badges Header Row */
+.fc27-banner-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.fc27-pill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 4px 11px;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+
+.pill-fire {
+    background: rgba(239, 68, 68, 0.18);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    color: #f87171;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.35);
+}
+
+.pill-edition {
+    background: rgba(16, 185, 129, 0.18);
+    border: 1px solid rgba(16, 185, 129, 0.55);
+    color: #34d399;
+}
+
+.pill-license {
+    background: rgba(0, 210, 255, 0.15);
+    border: 1px solid rgba(0, 210, 255, 0.45);
+    color: #38bdf8;
+}
+
+/* Title & Lead */
+.fc27-banner-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.fc27-banner-title {
+    font-family: 'Orbitron', 'Inter', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    text-shadow: 0 0 16px rgba(0, 210, 255, 0.4);
+    margin: 0;
+}
+
+.fc27-banner-subtitle {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #10b981;
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+    margin: 0;
+}
+
+/* Features List */
+.fc27-banner-perks {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 2px 0;
+}
+
+.fc27-perk-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: #cbd5e1;
+}
+
+.fc27-perk-row i {
+    color: #10b981;
+    font-size: 0.88rem;
+    flex-shrink: 0;
+}
+
+/* Price Box - Zərif və Şəffaf Şüşə Dizaynı */
+.fc27-banner-price-card {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    background: rgba(14, 22, 40, 0.7);
+    border: 1px solid rgba(0, 210, 255, 0.22);
+    border-radius: 12px;
+    padding: 8px 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.fc27-price-left-side {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.fc27-banner-old-price {
+    font-size: 0.82rem;
+    color: #64748b;
+    text-decoration: line-through;
+    font-weight: 600;
+}
+
+.fc27-banner-new-price {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.fc27-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: #ffd700;
+    text-shadow: 0 0 14px rgba(255, 215, 0, 0.5);
+    letter-spacing: 0.02em;
+}
+
+.fc27-curr {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #fef08a;
+}
+
+/* Zərif və Kompakt -60% Endirim Nişanı */
+.fc27-banner-discount {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(239, 68, 68, 0.16);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    color: #ff6b6b;
+    font-family: 'Orbitron', 'Inter', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.25);
+    letter-spacing: 0.04em;
+    line-height: 1;
+}
+
+/* Soundtrack Player Widget Bar */
+.fc27-soundtrack-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(14, 20, 36, 0.85);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-radius: 10px;
+    padding: 8px 12px;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.fc27-soundtrack-bar.playing {
+    border-color: #10b981;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+    background: rgba(16, 185, 129, 0.08);
+}
+
+.fc27-sound-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+}
+
+.fc27-sound-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 2.5px;
+    height: 16px;
+}
+
+.fc27-sound-bars span {
+    width: 3px;
+    background: #10b981;
+    border-radius: 2px;
+    height: 4px;
+    transition: height 0.2s ease;
+}
+
+.fc27-soundtrack-bar.playing .fc27-sound-bars span:nth-child(1) { animation: fc27Eq 0.8s infinite ease-in-out; }
+.fc27-soundtrack-bar.playing .fc27-sound-bars span:nth-child(2) { animation: fc27Eq 0.6s infinite ease-in-out 0.2s; }
+.fc27-soundtrack-bar.playing .fc27-sound-bars span:nth-child(3) { animation: fc27Eq 1.0s infinite ease-in-out 0.4s; }
+.fc27-soundtrack-bar.playing .fc27-sound-bars span:nth-child(4) { animation: fc27Eq 0.7s infinite ease-in-out 0.1s; }
+
+@keyframes fc27Eq {
+    0%, 100% { height: 4px; }
+    50% { height: 16px; }
+}
+
+.fc27-sound-title {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fc27-sound-title strong {
+    color: #34d399;
+}
+
+.fc27-sound-play-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid #10b981;
+    color: #10b981;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    flex-shrink: 0;
+}
+
+.fc27-sound-play-btn:hover {
+    background: rgba(16, 185, 129, 0.35);
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+    color: #ffffff;
+}
+
+/* Action Buttons Row */
+.fc27-banner-actions {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.fc27-banner-btn-order {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    padding: 12px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.4);
+    transition: all 0.25s ease;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.fc27-banner-btn-order:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(34, 197, 94, 0.65);
+    color: #ffffff;
+}
+
+.fc27-banner-btn-cart {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: rgba(0, 210, 255, 0.15);
+    border: 1px solid rgba(0, 210, 255, 0.45);
+    color: #00d2ff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 12px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+
+.fc27-banner-btn-cart:hover {
+    background: rgba(0, 210, 255, 0.3);
+    border-color: #00d2ff;
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(0, 210, 255, 0.45);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVENESS — SƏLİQƏLİ VƏ TELEFONA TAM UYĞUNLAŞDIRILMIŞ DİZAYN
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .fc27-inpage-banner {
+        margin: 12px 0 18px 0 !important;
+        padding: 12px !important;
+        border-radius: 16px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        border: 1px solid rgba(0, 210, 255, 0.4) !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65), 0 0 15px rgba(0, 210, 255, 0.15) !important;
+        background: linear-gradient(145deg, rgba(14, 22, 40, 0.98), rgba(8, 12, 24, 0.99)) !important;
+    }
+
+    .fc27-banner-grid {
+        display: grid !important;
+        grid-template-columns: 96px 1fr !important;
+        grid-template-areas: 
+            "media details"
+            "sound sound"
+            "actions actions" !important;
+        gap: 10px !important;
+        align-items: stretch !important;
+    }
+
+    /* Sol Thumbnail / Poster */
+    .fc27-banner-media {
+        grid-area: media !important;
+        width: 96px !important;
+        min-width: 96px !important;
+        max-width: 96px !important;
+        height: 135px !important;
+        min-height: 135px !important;
+        max-height: 135px !important;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 12px !important;
+        overflow: hidden !important;
+        position: relative !important;
+        background: transparent !important;
+        align-self: center !important;
+    }
+
+    .fc27-banner-media-bg {
+        display: none !important;
+    }
+
+    .fc27-banner-poster-wrap {
+        width: 100% !important;
+        height: 100% !important;
+        border-radius: 12px !important;
+        border: 1px solid rgba(0, 210, 255, 0.45) !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6) !important;
+        overflow: hidden !important;
+    }
+
+    .fc27-banner-poster {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        border-radius: 12px !important;
+    }
+
+    .fc27-media-float-badge {
+        top: 6px !important;
+        left: 6px !important;
+        font-size: 0.58rem !important;
+        padding: 2px 6px !important;
+        border-radius: 4px !important;
+        font-weight: 800 !important;
+    }
+
+    /* Sağ Tərəf: Məlumatlar */
+    .fc27-banner-content {
+        display: contents !important;
+    }
+
+    .fc27-banner-details {
+        grid-area: details !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        gap: 4px !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .fc27-banner-badges {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+        margin: 0 !important;
+    }
+
+    .fc27-pill-tag {
+        font-size: 0.6rem !important;
+        padding: 2px 6px !important;
+        letter-spacing: 0.02em !important;
+        border-radius: 6px !important;
+    }
+
+    .fc27-banner-title {
+        font-size: 1.15rem !important;
+        font-weight: 900 !important;
+        line-height: 1.15 !important;
+        margin: 0 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        letter-spacing: 0.01em !important;
+    }
+
+    .fc27-banner-subtitle {
+        font-size: 0.75rem !important;
+        font-weight: 700 !important;
+        margin: 0 !important;
+        line-height: 1.2 !important;
+        color: #10b981 !important;
+    }
+
+    /* Mobildə uzun bəndlər gizlədilir ki, kart yığcam və səliqəli qalsın */
+    .fc27-banner-perks {
+        display: none !important;
+    }
+
+    /* Qiymət Kartı - Zərif və Kompakt */
+    .fc27-banner-price-card {
+        display: inline-flex !important;
+        width: fit-content !important;
+        padding: 4px 10px !important;
+        border-radius: 8px !important;
+        margin: 0 !important;
+        background: rgba(14, 22, 40, 0.75) !important;
+        border: 1px solid rgba(0, 210, 255, 0.2) !important;
+    }
+
+    .fc27-price-left-side {
+        gap: 6px !important;
+        align-items: baseline !important;
+    }
+
+    .fc27-banner-old-price {
+        font-size: 0.72rem !important;
+    }
+
+    .fc27-num {
+        font-size: 1.25rem !important;
+    }
+
+    .fc27-curr {
+        font-size: 0.75rem !important;
+    }
+
+    .fc27-banner-discount {
+        font-size: 0.65rem !important;
+        padding: 2px 6px !important;
+        border-radius: 5px !important;
+        background: rgba(239, 68, 68, 0.16) !important;
+        border: 1px solid rgba(239, 68, 68, 0.5) !important;
+        color: #ff6b6b !important;
+    }
+
+    /* Soundtrack bar - kartın eni boyu */
+    .fc27-soundtrack-bar {
+        grid-area: sound !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 6px 10px !important;
+        border-radius: 8px !important;
+        margin: 2px 0 0 0 !important;
+        background: rgba(14, 20, 36, 0.9) !important;
+        border: 1px solid rgba(16, 185, 129, 0.3) !important;
+    }
+
+    .fc27-sound-title {
+        font-size: 0.7rem !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    .fc27-sound-play-btn {
+        padding: 4px 9px !important;
+        font-size: 0.7rem !important;
+        height: 26px !important;
+        border-radius: 6px !important;
+    }
+
+    /* Düymələr sətri - kartın eni boyu iki bərabər/proporsional düymə */
+    .fc27-banner-actions {
+        grid-area: actions !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        display: grid !important;
+        grid-template-columns: 1.4fr 1fr !important;
+        gap: 8px !important;
+        margin: 0 !important;
+    }
+
+    .fc27-banner-btn-order {
+        padding: 10px 8px !important;
+        font-size: 0.82rem !important;
+        border-radius: 8px !important;
+        justify-content: center !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.02em !important;
+    }
+
+    .fc27-banner-btn-cart {
+        padding: 10px 8px !important;
+        font-size: 0.82rem !important;
+        border-radius: 8px !important;
+        justify-content: center !important;
+    }
+}
+
+/* Kiçik ekranlı telefonlar (iPhone SE, mini Android) */
+@media (max-width: 380px) {
+    .fc27-banner-grid {
+        grid-template-columns: 82px 1fr !important;
+        gap: 8px !important;
+    }
+
+    .fc27-banner-media {
+        width: 82px !important;
+        min-width: 82px !important;
+        height: 120px !important;
+        min-height: 120px !important;
+    }
+
+    .fc27-banner-title {
+        font-size: 1.05rem !important;
+    }
+
+    .fc27-num {
+        font-size: 1.22rem !important;
+    }
+
+    .fc27-banner-actions {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6px !important;
+    }
+
+    .fc27-banner-btn-order,
+    .fc27-banner-btn-cart {
+        font-size: 0.76rem !important;
+        padding: 9px 4px !important;
+    }
+}
+
+/* ==========================================================================
+   SPOTLIGHT DUAL BANNERS CONTAINER (Call of Duty #1 & FC 27 #2)
+   ========================================================================== */
+.spotlight-banners-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+    max-width: 1240px;
+    margin: 22px auto 26px auto;
+    padding: 0 10px;
+    box-sizing: border-box;
+    align-items: stretch;
+}
+
+.spotlight-banners-container .fc27-inpage-banner {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.spotlight-banners-container .fc27-banner-grid {
+    grid-template-columns: 180px 1fr !important;
+    height: 100%;
+}
+
+.spotlight-banners-container .fc27-banner-media {
+    padding: 14px 10px !important;
+}
+
+.spotlight-banners-container .fc27-banner-poster-wrap {
+    max-width: 155px !important;
+}
+
+.spotlight-banners-container .fc27-banner-content {
+    padding: 14px 16px 14px 14px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.spotlight-banners-container .fc27-banner-title {
+    font-size: 1.22rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.spotlight-banners-container .fc27-banner-subtitle {
+    font-size: 0.82rem !important;
+    margin-bottom: 6px !important;
+}
+
+.spotlight-banners-container .fc27-banner-perks {
+    gap: 4px !important;
+    margin-bottom: 8px !important;
+}
+
+.spotlight-banners-container .fc27-perk-row {
+    font-size: 0.78rem !important;
+}
+
+.spotlight-banners-container .fc27-banner-price-card {
+    padding: 6px 10px !important;
+    margin-bottom: 8px !important;
+}
+
+.spotlight-banners-container .fc27-num {
+    font-size: 1.45rem !important;
+}
+
+.spotlight-banners-container .fc27-soundtrack-bar {
+    padding: 6px 10px !important;
+    margin-bottom: 10px !important;
+}
+
+.spotlight-banners-container .fc27-sound-title {
+    font-size: 0.74rem !important;
+}
+
+.spotlight-banners-container .fc27-banner-actions {
+    gap: 8px !important;
+}
+
+.spotlight-banners-container .fc27-banner-btn-order,
+.spotlight-banners-container .fc27-banner-btn-cart {
+    padding: 9px 12px !important;
+    font-size: 0.82rem !important;
+}
+
+/* ==========================================================================
+   CALL OF DUTY: MODERN WARFARE THEME
+   ========================================================================== */
+.cod-inpage-banner {
+    border-color: rgba(245, 158, 11, 0.45) !important;
+    background: linear-gradient(135deg, rgba(22, 17, 10, 0.98) 0%, rgba(12, 10, 8, 0.99) 100%) !important;
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.75), 0 0 30px rgba(245, 158, 11, 0.22), 0 0 50px rgba(239, 68, 68, 0.12) !important;
+}
+
+.cod-inpage-banner:hover {
+    border-color: rgba(245, 158, 11, 0.8) !important;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.85), 0 0 40px rgba(245, 158, 11, 0.38), 0 0 70px rgba(239, 68, 68, 0.22) !important;
+}
+
+.cod-inpage-banner::before {
+    background: linear-gradient(90deg, #f59e0b, #ef4444, #ffd700, #ea580c, #f59e0b) !important;
+    background-size: 200% 100% !important;
+    animation: codBeamMove 3.5s linear infinite !important;
+}
+
+@keyframes codBeamMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+.cod-banner-media {
+    background: radial-gradient(circle at center, rgba(245, 158, 11, 0.14) 0%, rgba(12, 10, 8, 0.96) 100%) !important;
+    border-right-color: rgba(245, 158, 11, 0.22) !important;
+}
+
+.cod-media-bg {
+    background-image: url('sekiller/cod_mw_spotlight.jpg') !important;
+}
+
+.cod-poster-wrap {
+    border-color: rgba(245, 158, 11, 0.45) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75), 0 0 20px rgba(245, 158, 11, 0.35) !important;
+}
+
+.cod-banner-media:hover .cod-poster-wrap {
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.85), 0 0 30px rgba(245, 158, 11, 0.6) !important;
+}
+
+.cod-float-badge {
+    background: linear-gradient(135deg, #f59e0b, #ea580c) !important;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.45) !important;
+}
+
+.cod-pill-gold {
+    background: rgba(245, 158, 11, 0.16) !important;
+    color: #fbbf24 !important;
+    border: 1px solid rgba(245, 158, 11, 0.45) !important;
+}
+
+.cod-pill-edition {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #f1f5f9 !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+.cod-banner-title {
+    background: linear-gradient(135deg, #ffffff 15%, #fef08a 60%, #f59e0b 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    filter: drop-shadow(0 0 16px rgba(245, 158, 11, 0.35)) !important;
+}
+
+.cod-soundtrack-bar {
+    border-color: rgba(245, 158, 11, 0.28) !important;
+}
+
+.cod-soundtrack-bar.playing {
+    border-color: rgba(245, 158, 11, 0.65) !important;
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.3) !important;
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.18) 0%, rgba(20, 16, 12, 0.95) 100%) !important;
+}
+
+.cod-soundtrack-bar .fc27-sound-bars span {
+    background: #f59e0b !important;
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.7) !important;
+}
+
+.cod-sound-play-btn {
+    border-color: rgba(245, 158, 11, 0.45) !important;
+    color: #fbbf24 !important;
+}
+
+.cod-sound-play-btn:hover {
+    background: rgba(245, 158, 11, 0.25) !important;
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.5) !important;
+}
+
+.cod-soundtrack-bar.playing .cod-sound-play-btn {
+    background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+    color: #000 !important;
+    font-weight: 800 !important;
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.6) !important;
+}
+
+.cod-banner-btn-order {
+    background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%) !important;
+    box-shadow: 0 8px 22px rgba(245, 158, 11, 0.35), 0 0 15px rgba(234, 88, 12, 0.25) !important;
+}
+
+.cod-banner-btn-order:hover {
+    box-shadow: 0 12px 28px rgba(245, 158, 11, 0.5), 0 0 25px rgba(234, 88, 12, 0.4) !important;
+}
+
+/* COD Modal Card */
+.cod-modal-card {
+    border-color: rgba(245, 158, 11, 0.45) !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(245, 158, 11, 0.35), 0 0 70px rgba(234, 88, 12, 0.25) !important;
+}
+
+.cod-modal-card .fc27-sound-btn {
+    color: #f59e0b !important;
+    border-color: rgba(245, 158, 11, 0.4) !important;
+}
+
+.cod-modal-card .fc27-sound-btn:hover {
+    background: rgba(245, 158, 11, 0.25) !important;
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.5) !important;
+}
+
+.cod-modal-card .fc27-hot-badge {
+    background: linear-gradient(135deg, #f59e0b, #ea580c) !important;
+}
+
+.cod-modal-card .fc27-title {
+    background: linear-gradient(135deg, #ffffff 20%, #fef08a 60%, #f59e0b 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+.cod-modal-card .fc27-btn-primary {
+    background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%) !important;
+    box-shadow: 0 8px 22px rgba(245, 158, 11, 0.35) !important;
+}
+
+/* Phantom Blade Zero Modal Card */
+.phantom-modal-card {
+    border-color: rgba(239, 68, 68, 0.5) !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(239, 68, 68, 0.35), 0 0 70px rgba(225, 29, 72, 0.25) !important;
+}
+
+.phantom-modal-card .fc27-sound-btn {
+    color: #f43f5e !important;
+    border-color: rgba(239, 68, 68, 0.4) !important;
+}
+
+.phantom-modal-card .fc27-sound-btn:hover {
+    background: rgba(239, 68, 68, 0.25) !important;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.5) !important;
+}
+
+.phantom-modal-card .fc27-hot-badge {
+    background: linear-gradient(135deg, #ef4444, #be123c) !important;
+}
+
+.phantom-modal-card .fc27-title {
+    background: linear-gradient(135deg, #ffffff 20%, #fecdd3 60%, #f43f5e 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+.phantom-modal-card .fc27-btn-primary {
+    background: linear-gradient(135deg, #ef4444 0%, #be123c 100%) !important;
+    box-shadow: 0 8px 22px rgba(239, 68, 68, 0.35) !important;
+}
+
+/* Football Manager 2027 Modal Card */
+.fm27-modal-card {
+    border-color: rgba(139, 92, 246, 0.5) !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(139, 92, 246, 0.35), 0 0 70px rgba(124, 58, 237, 0.25) !important;
+}
+
+.fm27-modal-card .fc27-sound-btn {
+    color: #c084fc !important;
+    border-color: rgba(139, 92, 246, 0.4) !important;
+}
+
+.fm27-modal-card .fc27-sound-btn:hover {
+    background: rgba(139, 92, 246, 0.25) !important;
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.5) !important;
+}
+
+.fm27-modal-card .fc27-hot-badge {
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9) !important;
+}
+
+.fm27-modal-card .fc27-title {
+    background: linear-gradient(135deg, #ffffff 20%, #e9d5ff 60%, #c084fc 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+.fm27-modal-card .fc27-btn-primary {
+    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%) !important;
+    box-shadow: 0 8px 22px rgba(139, 92, 246, 0.35) !important;
+}
+
+/* ==========================================================
+   GRAND THEFT AUTO VI (GTA 6) MODAL & PROMO AD CARD
+   Vice City Neon Aesthetics (Pink / Cyan / Violet)
+   ========================================================== */
+.gta6-modal-card {
+    background: linear-gradient(165deg, rgba(16, 20, 36, 0.99) 0%, rgba(8, 10, 20, 0.99) 100%) !important;
+    border: 2px solid rgba(255, 0, 128, 0.65) !important;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), 0 0 45px rgba(255, 0, 128, 0.4), 0 0 80px rgba(0, 240, 255, 0.3) !important;
+    border-radius: 22px !important;
+    overflow: hidden !important;
+    animation: gta6ModalPulse 4s infinite alternate ease-in-out;
+}
+
+@keyframes gta6ModalPulse {
+    0% { border-color: rgba(255, 0, 128, 0.65); box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), 0 0 45px rgba(255, 0, 128, 0.4); }
+    100% { border-color: rgba(0, 240, 255, 0.75); box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), 0 0 55px rgba(0, 240, 255, 0.45); }
+}
+
+/* GTA 6 Media Banner & Image Centering */
+.gta6-media-banner {
+    position: relative !important;
+    width: 100% !important;
+    height: 185px !important;
+    max-height: 220px !important;
+    overflow: hidden !important;
+    border-radius: 20px 20px 0 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #070a12 !important;
+}
+
+.gta6-media-banner .fc27-media-bg-blur {
+    display: none !important;
+}
+
+.gta6-media-banner .fc27-cover-img {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    z-index: 1 !important;
+    display: block !important;
+    background: #070a12 !important;
+}
+
+.gta6-modal-card:hover .gta6-media-banner .fc27-cover-img {
+    transform: translate(-50%, -50%) scale(1.03) !important;
+}
+
+.gta6-media-banner .fc27-media-gradient {
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.0) 35%, rgba(10, 15, 30, 0.4) 70%, rgba(10, 15, 30, 0.98) 100%) !important;
+    pointer-events: none !important;
+    z-index: 2 !important;
+}
+
+.gta6-media-banner .fc27-media-badge-wrap {
+    top: 12px !important;
+    left: 12px !important;
+    z-index: 5 !important;
+    gap: 6px !important;
+}
+
+.gta6-media-banner .fc27-hot-badge,
+.gta6-media-banner .fc27-edition-badge {
+    font-size: 10.5px !important;
+    padding: 3px 9px !important;
+    border-radius: 8px !important;
+    backdrop-filter: blur(6px) !important;
+}
+
+.gta6-ad-banner-badge {
+    position: absolute !important;
+    bottom: 12px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 4 !important;
+    background: rgba(10, 15, 30, 0.8) !important;
+    backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(0, 240, 255, 0.45) !important;
+    color: #00f0ff !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    padding: 4px 14px !important;
+    border-radius: 20px !important;
+    letter-spacing: 0.5px !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5) !important;
+    white-space: nowrap !important;
+}
+
+@media (max-width: 540px) {
+    .gta6-media-banner {
+        height: 165px !important;
+        max-height: 175px !important;
+    }
+}
+
+.spotlight-cover-wrap.cover-gta6 .spotlight-cover-img {
+    object-position: center center !important;
+    object-fit: cover !important;
+}
+
+.modal-sound-bar {
+    background: linear-gradient(135deg, rgba(255, 0, 128, 0.15), rgba(0, 240, 255, 0.12)) !important;
+    border: 1px solid rgba(255, 0, 128, 0.45) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+    border-radius: 12px !important;
+    padding: 8px 12px !important;
+    transition: all 0.3s ease !important;
+}
+
+.modal-sound-bar:hover {
+    border-color: #00f0ff !important;
+    box-shadow: 0 4px 20px rgba(0, 240, 255, 0.35) !important;
+}
+
+.modal-sound-bar.playing {
+    border-color: #00f0ff !important;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.4), 0 0 35px rgba(255, 0, 128, 0.3) !important;
+}
+
+.modal-sound-bar .spotlight-sound-btn {
+    border-color: #ff007f !important;
+    color: #fff !important;
+    background: rgba(255, 0, 128, 0.25) !important;
+    padding: 6px 14px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    border-radius: 20px !important;
+    cursor: pointer !important;
+    transition: all 0.25s ease !important;
+}
+
+.modal-sound-bar.playing .spotlight-sound-btn {
+    background: linear-gradient(135deg, #ff007f, #00f0ff) !important;
+    color: #000 !important;
+    border-color: #00f0ff !important;
+}
+
+.gta6-modal-card .fc27-sound-btn {
+    color: #00f0ff !important;
+    border-color: rgba(0, 240, 255, 0.5) !important;
+}
+
+.gta6-modal-card .fc27-sound-btn:hover {
+    background: rgba(0, 240, 255, 0.25) !important;
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.6) !important;
+}
+
+.gta6-modal-card .fc27-hot-badge {
+    background: linear-gradient(135deg, #ff007f, #9b51e0, #00f0ff) !important;
+    box-shadow: 0 3px 15px rgba(255, 0, 128, 0.5) !important;
+}
+
+.gta6-modal-card .fc27-title {
+    background: linear-gradient(135deg, #ffffff 10%, #ff77c6 50%, #00f0ff 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    letter-spacing: 0.5px !important;
+}
+
+.gta6-modal-prices-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+    margin: 14px 0 !important;
+}
+
+.gta6-modal-price-card {
+    border-radius: 14px !important;
+    padding: 10px 12px !important;
+    text-align: center !important;
+    transition: all 0.3s ease !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 4px !important;
+}
+
+.gta6-modal-price-card.sec-card {
+    border: 1px solid rgba(255, 0, 128, 0.5) !important;
+    background: linear-gradient(145deg, rgba(255, 0, 128, 0.12), rgba(16, 20, 36, 0.6)) !important;
+    box-shadow: 0 4px 18px rgba(255, 0, 128, 0.15) !important;
+}
+
+.gta6-modal-price-card.uni-card {
+    border: 1px solid rgba(0, 240, 255, 0.5) !important;
+    background: linear-gradient(145deg, rgba(0, 240, 255, 0.12), rgba(16, 20, 36, 0.6)) !important;
+    box-shadow: 0 4px 18px rgba(0, 240, 255, 0.15) !important;
+}
+
+.gta6-modal-price-card:hover {
+    transform: translateY(-2px) !important;
+}
+
+.gta6-modal-actions-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    margin-top: 12px !important;
+}
+
+.gta6-btn-sec {
+    background: linear-gradient(135deg, #ff007f 0%, #b80058 100%) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 18px rgba(255, 0, 128, 0.45) !important;
+    border-radius: 12px !important;
+    padding: 12px 14px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    transition: all 0.25s ease !important;
+}
+
+.gta6-btn-sec:hover {
+    background: linear-gradient(135deg, #ff2a9d 0%, #d6006c 100%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(255, 0, 128, 0.6) !important;
+    color: #fff !important;
+}
+
+.gta6-btn-uni {
+    background: linear-gradient(135deg, #00f0ff 0%, #0088cc 100%) !important;
+    color: #000 !important;
+    box-shadow: 0 4px 18px rgba(0, 240, 255, 0.45) !important;
+    border-radius: 12px !important;
+    padding: 12px 14px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    transition: all 0.25s ease !important;
+}
+
+.gta6-btn-uni:hover {
+    background: linear-gradient(135deg, #33f3ff 0%, #00aaff 100%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(0, 240, 255, 0.6) !important;
+    color: #000 !important;
+}
+
+/* ==========================================================
+   SPOTLIGHT BUNDLE CARDS (FM27, PHANTOM, GTA 6, COD & FC 27)
+   Compact, Mobile-Optimized Bundle Card Layout
+   ========================================================== */
+
+.spotlight-deals-wrapper {
+    margin: 28px auto 12px auto !important;
+    max-width: 1540px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 0 16px !important;
+}
+
+.spotlight-deals-wrapper .bundle-cards-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1.14fr 1fr !important;
+    gap: 20px !important;
+    align-items: center !important;
+    perspective: 1200px !important;
+}
+
+@media (max-width: 1024px) {
+    .spotlight-deals-wrapper .bundle-cards-grid {
+        grid-template-columns: 1fr !important;
+        gap: 22px !important;
+        perspective: none !important;
+    }
+}
+
+/* GTA 6 Flagship Bundle Card Specifics (Elevated, Neon Vice City Glow, Foreground) */
+.gta6-bundle-card {
+    position: relative !important;
+    z-index: 10 !important;
+    background: linear-gradient(150deg, rgba(255, 0, 128, 0.22) 0%, rgba(138, 43, 226, 0.18) 40%, rgba(0, 240, 255, 0.14) 75%, rgba(10, 15, 30, 0.99) 100%) !important;
+    border: 2px solid rgba(255, 0, 128, 0.85) !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 45px rgba(255, 0, 128, 0.5), 0 0 75px rgba(0, 240, 255, 0.35) !important;
+    transform: translateY(-20px) scale(1.06) !important;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease !important;
+}
+
+.gta6-bundle-card:hover {
+    transform: translateY(-28px) scale(1.10) !important;
+    border-color: #ff007f !important;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.92), 0 0 60px rgba(255, 0, 128, 0.75), 0 0 100px rgba(0, 240, 255, 0.55) !important;
+    z-index: 12 !important;
+}
+
+.gta6-bundle-card .bundle-card-glow-bg {
+    background: radial-gradient(circle at 50% 0%, #ff007f 0%, #00f0ff 70%, transparent 100%) !important;
+    opacity: 0.35 !important;
+}
+
+/* Arxa plandakı qonşu kartlar: Phantom Blade Zero və FM 27 */
+.phantom-bundle-card,
+.fm27-bundle-card {
+    position: relative !important;
+    z-index: 3 !important;
+    transform: scale(0.96) !important;
+    opacity: 0.90 !important;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, opacity 0.35s ease, border-color 0.35s ease !important;
+}
+
+.phantom-bundle-card:hover,
+.fm27-bundle-card:hover {
+    opacity: 1 !important;
+    transform: translateY(-8px) scale(1.01) !important;
+    z-index: 8 !important;
+}
+
+@media (max-width: 1024px) {
+    .gta6-bundle-card {
+        transform: translateY(0) scale(1) !important;
+    }
+    .gta6-bundle-card:hover {
+        transform: translateY(-6px) scale(1.02) !important;
+    }
+    .phantom-bundle-card,
+    .fm27-bundle-card {
+        transform: scale(1) !important;
+        opacity: 1 !important;
+    }
+    .phantom-bundle-card:hover,
+    .fm27-bundle-card:hover {
+        transform: translateY(-5px) scale(1.01) !important;
+    }
+}
+
+/* Football Manager 2027 Bundle Card Specifics (Purple / Violet theme) */
+.fm27-bundle-card {
+    background: linear-gradient(145deg, rgba(139, 92, 246, 0.12) 0%, rgba(109, 40, 217, 0.05) 50%, rgba(13, 21, 38, 0.92) 100%) !important;
+    border: 1px solid rgba(139, 92, 246, 0.45) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 25px rgba(139, 92, 246, 0.12) !important;
+}
+
+.fm27-bundle-card:hover {
+    border-color: #8b5cf6 !important;
+    transform: translateY(-5px);
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.6), 0 0 40px rgba(139, 92, 246, 0.28) !important;
+}
+
+.fm27-bundle-card .bundle-card-glow-bg {
+    background: #8b5cf6 !important;
+}
+
+/* Phantom Blade Zero Bundle Card Specifics (Crimson / Silver theme) */
+.phantom-bundle-card {
+    background: linear-gradient(145deg, rgba(239, 68, 68, 0.12) 0%, rgba(190, 18, 60, 0.05) 50%, rgba(13, 21, 38, 0.92) 100%) !important;
+    border: 1px solid rgba(239, 68, 68, 0.45) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 25px rgba(239, 68, 68, 0.12) !important;
+}
+
+.phantom-bundle-card:hover {
+    border-color: #ef4444 !important;
+    transform: translateY(-5px);
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.6), 0 0 40px rgba(239, 68, 68, 0.28) !important;
+}
+
+.phantom-bundle-card .bundle-card-glow-bg {
+    background: #ef4444 !important;
+}
+
+/* COD Bundle Card Specifics (Gold/Amber theme) */
+.cod-bundle-card {
+    background: linear-gradient(145deg, rgba(245, 158, 11, 0.12) 0%, rgba(217, 119, 6, 0.05) 50%, rgba(13, 21, 38, 0.92) 100%) !important;
+    border: 1px solid rgba(245, 158, 11, 0.45) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 25px rgba(245, 158, 11, 0.12) !important;
+}
+
+.cod-bundle-card:hover {
+    border-color: #f59e0b !important;
+    transform: translateY(-5px);
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.6), 0 0 40px rgba(245, 158, 11, 0.28) !important;
+}
+
+.cod-bundle-card .bundle-card-glow-bg {
+    background: #f59e0b !important;
+}
+
+/* FC 27 Bundle Card Specifics (Cyan/Emerald theme) */
+.fc27-bundle-card {
+    background: linear-gradient(145deg, rgba(6, 191, 255, 0.1) 0%, rgba(16, 185, 129, 0.05) 50%, rgba(13, 21, 38, 0.92) 100%) !important;
+    border: 1px solid rgba(6, 191, 255, 0.4) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 25px rgba(6, 191, 255, 0.1) !important;
+}
+
+.fc27-bundle-card:hover {
+    border-color: #06bfff !important;
+    transform: translateY(-5px);
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.6), 0 0 40px rgba(6, 191, 255, 0.25) !important;
+}
+
+/* Poster / Cover Media in Card Header (Eye-catching, cinematic showcase) */
+.spotlight-card {
+    padding: 14px 14px 18px 14px !important;
+}
+
+.spotlight-cover-wrap {
+    position: relative !important;
+    width: 100% !important;
+    height: 195px !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    margin-bottom: 14px !important;
+    cursor: pointer !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+    display: block !important;
+}
+
+.spotlight-cover-wrap.cover-gold {
+    border: 1px solid rgba(245, 158, 11, 0.45) !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 20px rgba(245, 158, 11, 0.15) !important;
+}
+
+.spotlight-cover-wrap.cover-cyan {
+    border: 1px solid rgba(6, 191, 255, 0.45) !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 20px rgba(6, 191, 255, 0.15) !important;
+}
+
+.spotlight-cover-wrap.cover-crimson {
+    border: 1px solid rgba(239, 68, 68, 0.45) !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 20px rgba(239, 68, 68, 0.2) !important;
+}
+
+.spotlight-cover-wrap.cover-purple {
+    border: 1px solid rgba(139, 92, 246, 0.45) !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 20px rgba(139, 92, 246, 0.25) !important;
+}
+
+.spotlight-cover-wrap.cover-gta6 {
+    border: 2px solid rgba(255, 0, 128, 0.6) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 0, 128, 0.4), 0 0 45px rgba(0, 240, 255, 0.25) !important;
+}
+
+.title-gta6 {
+    color: #ff4da6 !important;
+    text-shadow: 0 0 18px rgba(255, 0, 128, 0.5) !important;
+    background: linear-gradient(135deg, #ffffff 10%, #ff77c6 50%, #00f0ff 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+.perk-gta6 {
+    color: #ff4da6 !important;
+}
+
+.tag-gta6 {
+    background: linear-gradient(135deg, rgba(255, 0, 128, 0.35), rgba(0, 240, 255, 0.25)) !important;
+    border: 1px solid rgba(255, 0, 128, 0.7) !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    box-shadow: 0 2px 10px rgba(255, 0, 128, 0.3) !important;
+}
+
+.badge-gta6 {
+    background: linear-gradient(135deg, #ff007f, #9b51e0, #00f0ff) !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    box-shadow: 0 2px 10px rgba(255, 0, 128, 0.5) !important;
+}
+
+.gta6-ribbon {
+    background: linear-gradient(135deg, #ff007f 0%, #8a2be2 50%, #00f0ff 100%) !important;
+    color: #ffffff !important;
+    font-weight: 900 !important;
+    box-shadow: 0 4px 15px rgba(255, 0, 128, 0.5) !important;
+    letter-spacing: 0.5px !important;
+}
+
+/* GTA 6 Dual Price Container */
+.gta6-price-container {
+    background: rgba(8, 12, 24, 0.75) !important;
+    border: 1px solid rgba(255, 0, 128, 0.35) !important;
+    border-radius: 12px !important;
+    padding: 8px 10px !important;
+    margin-bottom: 12px !important;
+    box-shadow: inset 0 0 15px rgba(255, 0, 128, 0.08) !important;
+}
+
+.gta6-dual-prices {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-around !important;
+    gap: 6px !important;
+    width: 100% !important;
+}
+
+.gta6-price-tier {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    flex: 1 !important;
+}
+
+.gta6-tier-label {
+    font-size: 9.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.4px !important;
+    margin-bottom: 2px !important;
+    text-transform: uppercase !important;
+}
+
+.gta6-tier-label.label-sec {
+    color: #ff4da6 !important;
+}
+
+.gta6-tier-label.label-uni {
+    color: #00f0ff !important;
+}
+
+.gta6-price-divider {
+    width: 1px !important;
+    height: 36px !important;
+    background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.3), transparent) !important;
+}
+
+.gta6-glow-pink .new-price-val {
+    color: #ff4da6 !important;
+    text-shadow: 0 0 15px rgba(255, 0, 128, 0.6) !important;
+    font-size: 1.35rem !important;
+    font-weight: 900 !important;
+}
+
+.gta6-glow-cyan .new-price-val {
+    color: #00f0ff !important;
+    text-shadow: 0 0 15px rgba(0, 240, 255, 0.6) !important;
+    font-size: 1.35rem !important;
+    font-weight: 900 !important;
+}
+
+.gta6-warranty-pill {
+    margin-top: 6px !important;
+    padding: 3px 8px !important;
+    border-radius: 6px !important;
+    background: linear-gradient(90deg, rgba(255, 0, 128, 0.2), rgba(0, 240, 255, 0.2)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    text-align: center !important;
+    letter-spacing: 0.4px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+}
+
+.title-purple {
+    color: #c084fc !important;
+    text-shadow: 0 0 15px rgba(192, 132, 252, 0.45);
+}
+
+.perk-purple {
+    color: #c084fc !important;
+}
+
+.tag-purple {
+    background: rgba(139, 92, 246, 0.15) !important;
+    border: 1px solid rgba(139, 92, 246, 0.4) !important;
+    color: #c084fc !important;
+}
+
+.badge-purple {
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9) !important;
+}
+
+.title-crimson {
+    color: #ff4d6d !important;
+    text-shadow: 0 0 15px rgba(255, 77, 109, 0.4);
+}
+
+.perk-crimson {
+    color: #ff4d6d !important;
+}
+
+.tag-crimson {
+    background: rgba(239, 68, 68, 0.15) !important;
+    border: 1px solid rgba(239, 68, 68, 0.4) !important;
+    color: #ff4d6d !important;
+}
+
+.badge-crimson {
+    background: linear-gradient(135deg, #ef4444, #be123c) !important;
+}
+
+.spotlight-cover-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    display: block !important;
+    image-rendering: -webkit-optimize-contrast !important;
+    transform: translateZ(0) !important;
+    backface-visibility: hidden !important;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.spotlight-cover-wrap:hover .spotlight-cover-img {
+    transform: scale(1.05) translateZ(0) !important;
+}
+
+.spotlight-cover-gradient {
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.0) 35%, rgba(0, 0, 0, 0.0) 65%, rgba(13, 21, 38, 0.45) 100%) !important;
+    pointer-events: none !important;
+}
+
+.spotlight-cover-top {
+    position: absolute !important;
+    top: 10px !important;
+    left: 10px !important;
+    right: 10px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    z-index: 3 !important;
+    pointer-events: none !important;
+}
+
+.spotlight-cover-wrap .bundle-featured-ribbon {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    z-index: 4 !important;
+}
+
+.spotlight-cover-zoom-hint {
+    position: absolute !important;
+    bottom: 10px !important;
+    right: 10px !important;
+    z-index: 3 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    padding: 4px 10px !important;
+    border-radius: 20px !important;
+    background: rgba(0, 0, 0, 0.65) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    color: #ffffff !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.3px !important;
+    backdrop-filter: blur(6px) !important;
+    transition: all 0.25s ease !important;
+}
+
+.spotlight-cover-wrap:hover .spotlight-cover-zoom-hint {
+    background: rgba(0, 0, 0, 0.85) !important;
+    border-color: rgba(255, 255, 255, 0.55) !important;
+    transform: translateY(-2px) !important;
+}
+
+.spotlight-card-body-header {
+    margin-bottom: 12px !important;
+}
+
+/* Soundtrack Player Box (replaces static note) */
+.spotlight-sound-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    transition: all 0.3s ease;
+}
+
+.spotlight-sound-box.cod-sound-box {
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.spotlight-sound-box.cod-sound-box.playing {
+    background: rgba(245, 158, 11, 0.16);
+    border-color: rgba(245, 158, 11, 0.6);
+    box-shadow: 0 0 16px rgba(245, 158, 11, 0.25);
+}
+
+.spotlight-sound-box.fc27-sound-box {
+    background: rgba(6, 191, 255, 0.08);
+    border: 1px solid rgba(6, 191, 255, 0.25);
+}
+
+.spotlight-sound-box.fc27-sound-box.playing {
+    background: rgba(6, 191, 255, 0.16);
+    border-color: rgba(6, 191, 255, 0.6);
+    box-shadow: 0 0 16px rgba(6, 191, 255, 0.25);
+}
+
+.spotlight-sound-box.phantom-sound-box {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.spotlight-sound-box.phantom-sound-box.playing {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: rgba(239, 68, 68, 0.6);
+    box-shadow: 0 0 16px rgba(239, 68, 68, 0.25);
+}
+
+.spotlight-sound-box.fm27-sound-box {
+    background: rgba(139, 92, 246, 0.08);
+    border: 1px solid rgba(139, 92, 246, 0.25);
+}
+
+.spotlight-sound-box.fm27-sound-box.playing {
+    background: rgba(139, 92, 246, 0.16);
+    border-color: rgba(139, 92, 246, 0.6);
+    box-shadow: 0 0 16px rgba(139, 92, 246, 0.25);
+}
+
+.spotlight-sound-box.gta6-sound-box {
+    background: linear-gradient(90deg, rgba(255, 0, 128, 0.12), rgba(0, 240, 255, 0.08)) !important;
+    border: 1px solid rgba(255, 0, 128, 0.4) !important;
+}
+
+.spotlight-sound-box.gta6-sound-box.playing {
+    background: linear-gradient(90deg, rgba(255, 0, 128, 0.22), rgba(0, 240, 255, 0.18)) !important;
+    border-color: #ff007f !important;
+    box-shadow: 0 0 20px rgba(255, 0, 128, 0.45) !important;
+}
+
+.spotlight-sound-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.spotlight-sound-wave {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2.5px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.spotlight-sound-wave span {
+    display: inline-block;
+    width: 2.5px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.4);
+    transition: all 0.2s ease;
+}
+
+.cod-sound-box .spotlight-sound-wave span {
+    background: rgba(245, 158, 11, 0.6);
+}
+
+.cod-sound-box.playing .spotlight-sound-wave span {
+    background: #f59e0b;
+    box-shadow: 0 0 6px rgba(245, 158, 11, 0.8);
+    animation: spotlightWaveAnim 0.85s infinite ease-in-out alternate;
+}
+
+.fc27-sound-box .spotlight-sound-wave span {
+    background: rgba(6, 191, 255, 0.6);
+}
+
+.fc27-sound-box.playing .spotlight-sound-wave span {
+    background: #06bfff;
+    box-shadow: 0 0 6px rgba(6, 191, 255, 0.8);
+    animation: spotlightWaveAnim 0.85s infinite ease-in-out alternate;
+}
+
+.phantom-sound-box .spotlight-sound-wave span {
+    background: rgba(239, 68, 68, 0.6);
+}
+
+.phantom-sound-box.playing .spotlight-sound-wave span {
+    background: #ff4d6d;
+    box-shadow: 0 0 6px rgba(239, 68, 68, 0.8);
+    animation: spotlightWaveAnim 0.85s infinite ease-in-out alternate;
+}
+
+.fm27-sound-box .spotlight-sound-wave span {
+    background: rgba(139, 92, 246, 0.6);
+}
+
+.fm27-sound-box.playing .spotlight-sound-wave span {
+    background: #c084fc;
+    box-shadow: 0 0 6px rgba(192, 132, 252, 0.8);
+    animation: spotlightWaveAnim 0.85s infinite ease-in-out alternate;
+}
+
+.gta6-sound-box .spotlight-sound-wave span {
+    background: rgba(255, 0, 128, 0.7) !important;
+}
+
+.gta6-sound-box.playing .spotlight-sound-wave span {
+    background: #00f0ff !important;
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.9) !important;
+    animation: spotlightWaveAnim 0.85s infinite ease-in-out alternate !important;
+}
+
+.spotlight-sound-wave span:nth-child(1) { animation-delay: 0s; height: 5px; }
+.spotlight-sound-wave span:nth-child(2) { animation-delay: 0.18s; height: 11px; }
+.spotlight-sound-wave span:nth-child(3) { animation-delay: 0.36s; height: 8px; }
+.spotlight-sound-wave span:nth-child(4) { animation-delay: 0.54s; height: 13px; }
+
+@keyframes spotlightWaveAnim {
+    0% { height: 3px; }
+    50% { height: 14px; }
+    100% { height: 6px; }
+}
+
+.spotlight-sound-txt {
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.78);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.cod-sound-box .spotlight-sound-txt i {
+    color: #f59e0b;
+}
+
+.fc27-sound-box .spotlight-sound-txt i {
+    color: #06bfff;
+}
+
+.phantom-sound-box .spotlight-sound-txt i {
+    color: #ff4d6d;
+}
+
+.fm27-sound-box .spotlight-sound-txt i {
+    color: #c084fc;
+}
+
+.gta6-sound-box .spotlight-sound-txt i {
+    color: #ff4da6 !important;
+}
+
+.spotlight-sound-txt strong {
+    color: #fff;
+    font-weight: 600;
+}
+
+.spotlight-sound-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #e2e8f0;
+    transition: all 0.25s ease;
+}
+
+.cod-sound-box .spotlight-sound-btn {
+    border-color: rgba(245, 158, 11, 0.35);
+    color: #fbbf24;
+}
+
+.cod-sound-box .spotlight-sound-btn:hover {
+    background: rgba(245, 158, 11, 0.2);
+    border-color: #f59e0b;
+}
+
+.cod-sound-box.playing .spotlight-sound-btn {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #000;
+    border-color: #f59e0b;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+}
+
+.fc27-sound-box .spotlight-sound-btn {
+    border-color: rgba(6, 191, 255, 0.35);
+    color: #38bdf8;
+}
+
+.fc27-sound-box .spotlight-sound-btn:hover {
+    background: rgba(6, 191, 255, 0.2);
+    border-color: #06bfff;
+}
+
+.fc27-sound-box.playing .spotlight-sound-btn {
+    background: linear-gradient(135deg, #06bfff, #0284c7);
+    color: #000;
+    border-color: #06bfff;
+    box-shadow: 0 0 12px rgba(6, 191, 255, 0.5);
+}
+
+.phantom-sound-box .spotlight-sound-btn {
+    border-color: rgba(239, 68, 68, 0.35);
+    color: #fda4af;
+}
+
+.phantom-sound-box .spotlight-sound-btn:hover {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #ef4444;
+}
+
+.phantom-sound-box.playing .spotlight-sound-btn {
+    background: linear-gradient(135deg, #ef4444, #be123c);
+    color: #fff;
+    border-color: #ef4444;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+}
+
+.fm27-sound-box .spotlight-sound-btn {
+    border-color: rgba(139, 92, 246, 0.35);
+    color: #c084fc;
+}
+
+.fm27-sound-box .spotlight-sound-btn:hover {
+    background: rgba(139, 92, 246, 0.2);
+    border-color: #8b5cf6;
+}
+
+.fm27-sound-box.playing .spotlight-sound-btn {
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    color: #fff;
+    border-color: #8b5cf6;
+    box-shadow: 0 0 12px rgba(139, 92, 246, 0.5);
+}
+
+.gta6-sound-box .spotlight-sound-btn {
+    border-color: rgba(255, 0, 128, 0.45) !important;
+    color: #ff77c6 !important;
+}
+
+.gta6-sound-box .spotlight-sound-btn:hover {
+    background: rgba(255, 0, 128, 0.25) !important;
+    border-color: #ff007f !important;
+}
+
+.gta6-sound-box.playing .spotlight-sound-btn {
+    background: linear-gradient(135deg, #ff007f, #00f0ff) !important;
+    color: #000 !important;
+    border-color: #00f0ff !important;
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.6) !important;
+}
+
+/* Card Actions Grid (Order button + Cart button) */
+.spotlight-card-actions {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: stretch;
+}
+
+.spotlight-card-actions .spotlight-order-btn {
+    width: 100%;
+}
+
+.spotlight-cart-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+    border: none;
+    outline: none;
+}
+
+.spotlight-cart-btn.cart-gold {
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: #fbbf24;
+}
+
+.spotlight-cart-btn.cart-gold:hover {
+    background: rgba(245, 158, 11, 0.28);
+    border-color: #f59e0b;
+    color: #fff;
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.35);
+    transform: translateY(-2px);
+}
+
+.spotlight-cart-btn.cart-cyan {
+    background: rgba(6, 191, 255, 0.12);
+    border: 1px solid rgba(6, 191, 255, 0.4);
+    color: #38bdf8;
+}
+
+.spotlight-cart-btn.cart-cyan:hover {
+    background: rgba(6, 191, 255, 0.28);
+    border-color: #06bfff;
+    color: #fff;
+    box-shadow: 0 0 15px rgba(6, 191, 255, 0.35);
+    transform: translateY(-2px);
+}
+
+.spotlight-cart-btn.cart-crimson {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fda4af;
+}
+
+.spotlight-cart-btn.cart-crimson:hover {
+    background: rgba(239, 68, 68, 0.28);
+    border-color: #ef4444;
+    color: #fff;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.35);
+    transform: translateY(-2px);
+}
+
+.spotlight-cart-btn.cart-purple {
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    color: #c084fc;
+}
+
+.spotlight-cart-btn.cart-purple:hover {
+    background: rgba(139, 92, 246, 0.28);
+    border-color: #8b5cf6;
+    color: #fff;
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.35);
+    transform: translateY(-2px);
+}
+
+.spotlight-cart-btn.cart-gta6 {
+    background: rgba(255, 0, 128, 0.15) !important;
+    border: 1px solid rgba(255, 0, 128, 0.5) !important;
+    color: #ff77c6 !important;
+}
+
+.spotlight-cart-btn.cart-gta6:hover {
+    background: rgba(255, 0, 128, 0.35) !important;
+    border-color: #ff007f !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 18px rgba(255, 0, 128, 0.5) !important;
+    transform: translateY(-2px);
+}
+
+.btn-gta6-glow {
+    background: linear-gradient(135deg, #ff007f 0%, #8a2be2 50%, #00f0ff 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 22px rgba(255, 0, 128, 0.45) !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    font-weight: 800 !important;
+}
+
+.btn-gta6-glow:hover {
+    background: linear-gradient(135deg, #ff1a8c 0%, #9d3bf2 50%, #33f3ff 100%) !important;
+    box-shadow: 0 8px 32px rgba(255, 0, 128, 0.7) !important;
+    transform: translateY(-2px) !important;
+    color: #fff !important;
+}
+
+.btn-crimson-glow {
+    background: linear-gradient(135deg, #ef4444, #be123c);
+    color: #fff !important;
+    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.35);
+    border: 1px solid #fda4af;
+}
+
+.btn-purple-glow {
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    color: #fff !important;
+    box-shadow: 0 4px 20px rgba(139, 92, 246, 0.35);
+    border: 1px solid #c084fc;
+}
+
+.btn-purple-glow:hover {
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    box-shadow: 0 8px 30px rgba(139, 92, 246, 0.6);
+    transform: translateY(-2px);
+    color: #fff !important;
+}
+
+.bundle-new-price-wrap.purple-glow .new-price-val {
+    color: #c084fc;
+    text-shadow: 0 0 20px rgba(139, 92, 246, 0.55);
+}
+
+.btn-crimson-glow:hover {
+    background: linear-gradient(135deg, #f43f5e, #e11d48);
+    box-shadow: 0 8px 30px rgba(239, 68, 68, 0.6);
+    transform: translateY(-2px);
+    color: #fff !important;
+}
+
+.bundle-new-price-wrap.crimson-glow .new-price-val {
+    color: #ff4d6d;
+    text-shadow: 0 0 20px rgba(239, 68, 68, 0.55);
+}
+
+/* Mobile Responsive Optimization */
+@media (max-width: 768px) {
+    .spotlight-deals-wrapper {
+        margin: 20px auto 4px auto !important;
+        padding: 0 10px !important;
+        box-sizing: border-box !important;
+    }
+
+    .spotlight-card {
+        padding: 12px 12px 16px 12px !important;
+    }
+
+    .spotlight-cover-wrap {
+        height: 165px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .spotlight-sound-txt {
+        font-size: 10.5px !important;
+    }
+
+    .spotlight-sound-btn {
+        padding: 3px 8px !important;
+        font-size: 10.5px !important;
+    }
+
+    .spotlight-card-actions {
+        grid-template-columns: 1fr auto !important;
+        gap: 6px !important;
+    }
+
+    .spotlight-cart-btn {
+        padding: 0 13px !important;
+        font-size: 12px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .spotlight-deals-wrapper {
+        padding: 0 4px !important;
+    }
+
+    .spotlight-cover-wrap {
+        height: 145px !important;
+    }
+
+    .spotlight-card-actions {
+        grid-template-columns: 1fr 1fr !important;
+    }
+}
