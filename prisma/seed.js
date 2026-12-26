@@ -102,6 +102,27 @@ async function main() {
   });
   console.log('✅ RDR 2 Gmail konfiqurasiyası yazıldı: steambazari.rdr2@gmail.com');
 
+  // 3b. Gmail Configuration for GTA 4
+  await prisma.gmailConfig.upsert({
+    where: { game: 'GTA4' },
+    update: {
+      gameName: 'Grand Theft Auto IV (GTA IV)',
+      email: 'steambazari1@gmail.com',
+      encryptedPassword: encryptText('bxtidifeiybwmqnr'),
+      status: 'CONNECTED',
+      lastError: null,
+    },
+    create: {
+      game: 'GTA4',
+      gameName: 'Grand Theft Auto IV (GTA IV)',
+      email: 'steambazari1@gmail.com',
+      encryptedPassword: encryptText('bxtidifeiybwmqnr'),
+      status: 'CONNECTED',
+      lastCheckedAt: new Date(),
+    },
+  });
+  console.log('✅ GTA 4 Gmail konfiqurasiyası yazıldı: steambazari1@gmail.com');
+
   // 4. Sample Guard Request for Customer Demo
   await prisma.guardRequest.create({
     data: {

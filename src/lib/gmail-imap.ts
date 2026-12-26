@@ -29,53 +29,50 @@ export const GAME_ACCOUNTS = {
     defaultPassword: process.env.RDR2_GMAIL_PASS || 'upil cavr eoqt avku',
     coverImage: '/games/rdr2.avif',
   },
+  GTA4: {
+    game: 'GTA4',
+    gameName: 'Grand Theft Auto IV (GTA IV)',
+    email: 'steambazari1@gmail.com',
+    defaultPassword: process.env.GTA4_GMAIL_PASS || 'bxtidifeiybwmqnr',
+    coverImage: '/games/gta4.jpg',
+  },
 };
 
 /**
- * Smart extractor for Rockstar 6-digit codes and Steam Guard 5-character codes.
+ * Only emails sent by Rockstar Games / Social Club are accepted.
+ * Steam Guard, Ubisoft, Google and any other senders are ignored.
+ */
+export function isRockstarSender(from: string): boolean {
+  return /rockstar|social club/i.test(from || '');
+}
+
+/**
+ * Strict extractor for Rockstar 6-digit 2FA codes.
  * Ignores postal zip codes like 10012 (Rockstar Games NYC address).
  */
 export function extractVerificationCode(from: string, subject: string, text: string, html: string = ''): string | null {
+  // Only Rockstar / Social Club senders can provide a guard code
+  if (!isRockstarSender(from)) return null;
+
   // If the email is an informational alert and not an actual verification code email, skip it!
-  if (/2-Step Verification Added|Security Alert|Təhlükəsizlik|Password Changed|Account Linked|Giriş edildi/i.test(subject)) {
+  if (/2-Step Verification Added|Security Alert|Təhlükəsizlik|Password Changed|Account Linked|Giriş edildi|New sign-in|Yeni bilgisayardan/i.test(subject)) {
     return null;
   }
 
-  const isRockstar = /rockstar|social club/i.test(from) || /rockstar|social club/i.test(subject);
-  const isSteam = /steam|valve/i.test(from) || /steam guard|steampowered/i.test(subject);
-  const isUbisoft = /ubisoft|ubi\.com/i.test(from) || /ubisoft|güvenlik kodu|verification code/i.test(subject);
+  // Check for code explicitly mentioned after "verification screen" or "verification code"
+  const explicitCode = text.match(/(?:verification screen|verification code|güvenlik kodu|təsdiq kodu|kod|code)[:\s\n\r\t]+([0-9]{6})\b/i);
+  if (explicitCode) return explicitCode[1];
 
-  // 1. Rockstar Games or Ubisoft: 6-digit verification code
-  if (isRockstar || isUbisoft) {
-    // Check for code explicitly mentioned after "verification screen" or "verification code"
-    const explicitCode = text.match(/(?:verification screen|verification code|güvenlik kodu|təsdiq kodu|kod)[:\s\n\r\t]+([0-9]{6})\b/i);
-    if (explicitCode) return explicitCode[1];
+  // Check top of text
+  const topMatch = text.trim().match(/^([0-9]{6})\b/);
+  if (topMatch) return topMatch[1];
 
-    // Check top of text
-    const topMatch = text.trim().match(/^([0-9]{6})\b/);
-    if (topMatch) return topMatch[1];
-
-    // Strip HTML tags and search for 6 digits, strictly avoiding hex colors or 10012
-    const cleanText = (text + ' ' + (html || '').replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, ' ')).replace(/#[0-9a-fA-F]{6}/g, '');
-    const candidateMatches = cleanText.match(/\b([0-9]{6})\b/g) || [];
-    for (const cand of candidateMatches) {
-      if (cand !== '10012' && cand !== '969696') {
-        return cand;
-      }
-    }
-  }
-
-  // 2. Steam Guard: 5-character alphanumeric code
-  if (isSteam) {
-    const steamExplicit = text.match(/(?:Steam Guard code|verification code|login)[:\s\n\r\t]+([A-Z0-9]{5})\b/i);
-    if (steamExplicit) return steamExplicit[1];
-
-    const cleanText = (text + ' ' + (html || '').replace(/<[^>]+>/g, ' ')).replace(/#[0-9a-fA-F]{3,6}/g, '');
-    const steamCandidates = cleanText.match(/\b([A-Z0-9]{5})\b/g) || [];
-    for (const cand of steamCandidates) {
-      if (!/^(STEAM|GUARD|LOGIN|HELLO|CLICK|VALVE|EMAIL|ENTER|AGREE|TERMS|ABOUT|RESET|GAMES|RIGHT)$/i.test(cand) && cand !== '10012') {
-        return cand.toUpperCase();
-      }
+  // Strip HTML tags and search for 6 digits, strictly avoiding hex colors or 10012
+  const cleanText = (text + ' ' + (html || '').replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, ' ')).replace(/#[0-9a-fA-F]{6}/g, '');
+  const candidateMatches = cleanText.match(/\b([0-9]{6})\b/g) || [];
+  for (const cand of candidateMatches) {
+    if (cand !== '10012' && cand !== '969696') {
+      return cand;
     }
   }
 
@@ -83,9 +80,9 @@ export function extractVerificationCode(from: string, subject: string, text: str
 }
 
 /**
- * Connect to Gmail via IMAP and extract the latest Rockstar or Steam Guard code
+ * Connect to Gmail via IMAP and extract the latest Rockstar Games / Social Club 2FA code only
  */
-export async function getLatestGuardCode(gameKey: 'GTA5' | 'RDR2'): Promise<GuardCodeResult> {
+export async function getLatestGuardCode(gameKey: 'GTA5' | 'RDR2' | 'GTA4'): Promise<GuardCodeResult> {
   const accountInfo = GAME_ACCOUNTS[gameKey];
   if (!accountInfo) {
     return { success: false, error: 'Naməlum oyun seçimi' };
@@ -161,12 +158,10 @@ export async function getLatestGuardCode(gameKey: 'GTA5' | 'RDR2'): Promise<Guar
         const body = (parsed.text || '') + ' ' + (parsed.html || '');
         const date = parsed.date || new Date();
 
-        // Check if message is from Steam, Rockstar, Social Club, or Ubisoft or contains verification keywords
-        const isSteamOrRockstar =
-          /rockstar|social club|steam|valve|ubisoft|ubi/i.test(from) ||
-          /guard|verification|təsdiq|code|kod|login|güvenlik/i.test(subject);
+        // Only Rockstar Games / Social Club emails are eligible for a guard code
+        const isRockstarMail = isRockstarSender(from) || /rockstar|social club/i.test(subject);
 
-        if (isSteamOrRockstar) {
+        if (isRockstarMail) {
           const foundCode = extractVerificationCode(from, subject, parsed.text || '', parsed.html || '');
 
           if (foundCode) {
@@ -195,7 +190,7 @@ export async function getLatestGuardCode(gameKey: 'GTA5' | 'RDR2'): Promise<Guar
             return {
               success: true,
               code: foundCode,
-              sender: from || 'Rockstar Games / Steam Support',
+              sender: from || 'Rockstar Games Social Club',
               subject,
               receivedAt: date,
               source: 'GMAIL_IMAP',
@@ -206,7 +201,7 @@ export async function getLatestGuardCode(gameKey: 'GTA5' | 'RDR2'): Promise<Guar
 
       return {
         success: false,
-        error: 'Son 10 məktub arasında Rockstar və ya Steam Guard təsdiq kodu tapılmadı. Zəhmət olmasa Rockstar/Steam proqramında "Kodu yenidən göndər" düyməsini sıxıb təkrar cəhd edin.',
+        error: 'Son 10 məktub arasında Rockstar Games / Social Club təsdiq kodu tapılmadı. Steam, Ubisoft və digər göndərənlərin kodları qəbul edilmir. Zəhmət olmasa Rockstar proqramında "Kodu yenidən göndər" düyməsini sıxıb təkrar cəhd edin.',
       };
     } finally {
       lock.release();

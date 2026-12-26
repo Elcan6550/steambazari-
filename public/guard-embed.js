@@ -1,12 +1,12 @@
 /**
  * SteamBazari Guard & 2FA Təsdiq Portalı İnteqrasiya Skripti
- * GTA V və RDR 2 Canlı Təsdiq Kodu Alma Sistemi
+ * GTA V, RDR 2 və GTA IV Canlı Təsdiq Kodu Alma Sistemi
  */
 
 (function () {
     const API_BASE = '';
     let currentAuthMode = 'login'; // 'login' | 'register'
-    let selectedGame = 'GTA5'; // 'GTA5' | 'RDR2'
+    let selectedGame = 'GTA5'; // 'GTA5' | 'RDR2' | 'GTA4'
     let currentActiveCode = null;
     let timerInterval = null;
 
@@ -195,25 +195,15 @@
         notify('Hesabdan çıxış edildi', false);
     };
 
-    // Oyun seçimi
+    // Oyun seçimi (GTA5, RDR2, GTA4 və gələcək oyunlar üçün ümumi)
     window.selectGuardGame = function (game) {
         selectedGame = game;
-        const cardGTA = document.getElementById('gameCardGTA5');
-        const cardRDR = document.getElementById('gameCardRDR2');
-
-        if (cardGTA && cardRDR) {
-            if (game === 'GTA5') {
-                cardGTA.classList.add('active');
-                cardRDR.classList.remove('active');
-                cardGTA.querySelector('.guard-card-badge').style.display = 'flex';
-                cardRDR.querySelector('.guard-card-badge').style.display = 'none';
-            } else {
-                cardRDR.classList.add('active');
-                cardGTA.classList.remove('active');
-                cardRDR.querySelector('.guard-card-badge').style.display = 'flex';
-                cardGTA.querySelector('.guard-card-badge').style.display = 'none';
-            }
-        }
+        document.querySelectorAll('[id^="gameCard"]').forEach(function (card) {
+            const isActive = card.id === 'gameCard' + game;
+            card.classList.toggle('active', isActive);
+            const badge = card.querySelector('.guard-card-badge');
+            if (badge) badge.style.display = isActive ? 'flex' : 'none';
+        });
     };
 
     // Guard Kodu Alma Sorğusu
@@ -286,7 +276,7 @@
 
         digitsEl.textContent = data.code || '------';
         if (emailEl) emailEl.textContent = data.targetEmail || '-';
-        if (subjectEl) subjectEl.textContent = data.subject || 'Rockstar / Steam Guard Kodu';
+        if (subjectEl) subjectEl.textContent = data.subject || 'Rockstar Games Guard Kodu';
 
         const now = new Date();
         if (timeEl) {

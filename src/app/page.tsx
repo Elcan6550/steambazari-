@@ -26,8 +26,16 @@ import {
   Gift
 } from 'lucide-react';
 
+type GameId = 'GTA5' | 'RDR2' | 'GTA4';
+
+const GAME_NAMES: Record<GameId, string> = {
+  GTA5: 'Grand Theft Auto V',
+  RDR2: 'Red Dead Redemption 2',
+  GTA4: 'Grand Theft Auto IV',
+};
+
 interface GameOption {
-  id: 'GTA5' | 'RDR2';
+  id: GameId;
   title: string;
   subtitle: string;
   email: string;
@@ -49,12 +57,19 @@ const GAMES: GameOption[] = [
     email: 'steambazariubisoft@gmail.com',
     coverImage: '/games/rdr2.avif',
   },
+  {
+    id: 'GTA4',
+    title: 'Grand Theft Auto IV',
+    subtitle: 'GTA IV / Liberty City Guard & 2FA Kodu',
+    email: 'steambazari1@gmail.com',
+    coverImage: '/games/gta4.jpg',
+  },
 ];
 
 export default function HomePage() {
   const { user, isAdmin, isLoading } = useAuth();
 
-  const [selectedGame, setSelectedGame] = useState<'GTA5' | 'RDR2'>('GTA5');
+  const [selectedGame, setSelectedGame] = useState<GameId>('GTA5');
   const [fetchingCode, setFetchingCode] = useState(false);
   const [latestCodeData, setLatestCodeData] = useState<any>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -65,7 +80,7 @@ export default function HomePage() {
   // Redeem System State
   const [unlockedGames, setUnlockedGames] = useState<string[]>([]);
   const [redeemModalOpen, setRedeemModalOpen] = useState(false);
-  const [modalTargetGame, setModalTargetGame] = useState<'GTA5' | 'RDR2'>('GTA5');
+  const [modalTargetGame, setModalTargetGame] = useState<GameId>('GTA5');
   const [redeemCodeInput, setRedeemCodeInput] = useState('');
   const [redeemLoading, setRedeemLoading] = useState(false);
   const [redeemError, setRedeemError] = useState<string | null>(null);
@@ -106,12 +121,12 @@ export default function HomePage() {
     }
   }, [user, selectedGame]);
 
-  const isGameUnlocked = (gameId: 'GTA5' | 'RDR2') => {
+  const isGameUnlocked = (gameId: GameId) => {
     if (isAdmin || user?.role === 'ADMIN') return true;
     return unlockedGames.includes(gameId);
   };
 
-  const handleCardClick = (gameId: 'GTA5' | 'RDR2') => {
+  const handleCardClick = (gameId: GameId) => {
     if (!isGameUnlocked(gameId)) {
       // Game is locked: open the Redeem Code entry modal
       setModalTargetGame(gameId);
@@ -148,7 +163,7 @@ export default function HomePage() {
       if (!res.ok || !data.success) {
         setRedeemError(data.error || 'Daxil edilən kod etibarsızdır');
       } else {
-        const newlyUnlocked = data.game as 'GTA5' | 'RDR2';
+        const newlyUnlocked = data.game as GameId;
         setUnlockedGames(data.unlockedGames || [...unlockedGames, newlyUnlocked]);
         setSelectedGame(newlyUnlocked);
         setRedeemSuccessMsg(data.message || 'Oyun uğurla aktivləşdirildi!');
@@ -235,10 +250,10 @@ export default function HomePage() {
           <span>SteamBazari Rəsmi Guard & 2FA Portalı</span>
         </div>
         <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
-          Rockstar & Steam <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-red-400 to-amber-500">Guard Kodu Al</span>
+          Rockstar Games <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-red-400 to-amber-500">Guard Kodu Al</span>
         </h1>
         <p className="text-xs sm:text-sm text-gray-400 max-w-xl mx-auto px-2">
-          GTA 5 və RDR 2 hesablarınıza giriş zamanı tələb olunan təsdiq kodlarını bir toxunuşla birbaşa rəsmi Gmail poçtundan əldə edin.
+          GTA 5, RDR 2 və GTA 4 hesablarınıza giriş zamanı tələb olunan təsdiq kodlarını bir toxunuşla birbaşa rəsmi Gmail poçtundan əldə edin.
         </p>
       </div>
 
@@ -296,7 +311,7 @@ export default function HomePage() {
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
               {GAMES.map((game) => {
                 const unlocked = isGameUnlocked(game.id);
                 const isSelected = selectedGame === game.id && unlocked;
@@ -315,12 +330,19 @@ export default function HomePage() {
                   >
                     {/* Thumbnail */}
                     <div className="relative w-16 h-20 sm:w-20 sm:h-24 rounded-xl sm:rounded-2xl overflow-hidden bg-black flex-shrink-0 border border-white/10 shadow-lg">
-                      <Image
-                        src={game.coverImage}
-                        alt={game.title}
-                        fill
-                        className="object-cover"
-                      />
+                      {game.coverImage ? (
+                        <Image
+                          src={game.coverImage}
+                          alt={game.title}
+                          fill
+                          className="object-cover"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-gradient-to-br from-red-900 via-[#1a0d16] to-black flex flex-col items-center justify-center text-center">
+                          <span className="text-lg sm:text-xl font-black tracking-tight text-red-400">GTA</span>
+                          <span className="text-2xl sm:text-3xl font-black leading-none text-white">IV</span>
+                        </div>
+                      )}
                       {!unlocked && (
                         <div className="absolute inset-0 bg-black/60 backdrop-blur-[1px] flex items-center justify-center">
                           <Lock className="w-5 h-5 sm:w-6 sm:h-6 text-red-400" />
@@ -523,7 +545,7 @@ export default function HomePage() {
                     <span className="text-gray-500">Göndərən:</span> {latestCodeData.sender || 'Rockstar Support'}
                   </div>
                   <div className="truncate">
-                    <span className="text-gray-500">Mövzu:</span> {latestCodeData.subject || 'Verification Code'}
+                    <span className="text-gray-500">Mövzu:</span> {latestCodeData.subject || 'Rockstar Games Verification Code'}
                   </div>
                 </div>
 
@@ -596,7 +618,7 @@ export default function HomePage() {
                 <Gift className="w-6 h-6 sm:w-7 sm:h-7" />
               </div>
               <h2 className="text-lg sm:text-xl font-black text-white">
-                {modalTargetGame === 'GTA5' ? 'Grand Theft Auto V' : 'Red Dead Redemption 2'}
+                {GAME_NAMES[modalTargetGame]}
               </h2>
               <div className="inline-block text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase tracking-wider">
                 Aktivasiya (Redeem) Kodu
@@ -636,7 +658,13 @@ export default function HomePage() {
                     autoFocus
                     value={redeemCodeInput}
                     onChange={(e) => setRedeemCodeInput(e.target.value.toUpperCase())}
-                    placeholder={modalTargetGame === 'GTA5' ? 'Məs: Əİ-GTA5-XXXX' : 'Məs: NQ-RDR2-XXXX'}
+                    placeholder={
+                      modalTargetGame === 'GTA5'
+                        ? 'Məs: Əİ-GTA5-XXXX'
+                        : modalTargetGame === 'RDR2'
+                        ? 'Məs: NQ-RDR2-XXXX'
+                        : 'Məs: Əİ-GTA4-XXXX'
+                    }
                     className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#171724] border border-[#2b2b40] text-sm sm:text-base font-mono tracking-wider text-white focus:outline-none focus:border-red-500"
                   />
                 </div>

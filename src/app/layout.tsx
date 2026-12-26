@@ -12,8 +12,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'SteamBazari — GTA 5 və RDR 2 Guard & 2FA Kodu Portalı',
-  description: 'GTA V və RDR 2 üçün avtomatik Steam və Rockstar Games Guard təsdiq kodlarının əldə edilməsi mərkəzi.',
+  title: 'SteamBazari — GTA 5, RDR 2 və GTA 4 Guard & 2FA Kodu Portalı',
+  description: 'GTA V, RDR 2 və GTA IV üçün yalnız Rockstar Games / Social Club poçtundan avtomatik Guard təsdiq kodlarının əldə edilməsi mərkəzi.',
   icons: {
     icon: '/logo.png',
   },

@@ -29,6 +29,10 @@ if (!process.env.RDR2_GMAIL_USER) {
   process.env.RDR2_GMAIL_USER = 'steambazariubisoft@gmail.com';
   process.env.RDR2_GMAIL_PASS = 'upil cavr eoqt avku';
 }
+if (!process.env.GTA4_GMAIL_USER) {
+  process.env.GTA4_GMAIL_USER = 'steambazari1@gmail.com';
+  process.env.GTA4_GMAIL_PASS = 'bxtidifeiybwmqnr';
+}
 if (!process.env.ADMIN_DEFAULT_EMAIL) {
   process.env.ADMIN_DEFAULT_EMAIL = 'admin@steambazari.az';
   process.env.ADMIN_DEFAULT_PASSWORD = 'AdminSecurePassword2026!';

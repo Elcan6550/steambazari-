@@ -6,7 +6,7 @@ const prisma = new PrismaClient();
 const ENCRYPTION_SECRET = process.env.ENCRYPTION_SECRET_KEY || 'c3ab5249f76a08c8e14674068351052601249876543210abcedf0123456789ab';
 
 function encryptText(text: string): string {
-  const iv = crypto.randomBytes(12);
+  const iv = crypto.randomBytes(16);
   const cipher = crypto.createCipheriv('aes-256-gcm', Buffer.from(ENCRYPTION_SECRET, 'hex'), iv);
   let encrypted = cipher.update(text, 'utf8', 'hex');
   encrypted += cipher.final('hex');
@@ -83,6 +83,25 @@ async function main() {
     },
   });
   console.log('✓ RDR 2 Gmail Config configured');
+
+  await prisma.gmailConfig.upsert({
+    where: { game: 'GTA4' },
+    update: {
+      gameName: 'Grand Theft Auto IV (GTA IV)',
+      email: 'steambazari1@gmail.com',
+      encryptedPassword: encryptText('bxtidifeiybwmqnr'),
+      status: 'CONNECTED',
+      lastError: null,
+    },
+    create: {
+      game: 'GTA4',
+      gameName: 'Grand Theft Auto IV (GTA IV)',
+      email: 'steambazari1@gmail.com',
+      encryptedPassword: encryptText('bxtidifeiybwmqnr'),
+      status: 'CONNECTED',
+    },
+  });
+  console.log('✓ GTA 4 Gmail Config configured');
 
   console.log('--- Supabase Seeding Completed Successfully ---');
 }

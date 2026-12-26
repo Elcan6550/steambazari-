@@ -43,7 +43,7 @@ export function Navbar() {
                   GUARD
                 </span>
               </div>
-              <span className="hidden sm:block text-[11px] text-gray-400 font-medium">GTA 5 & RDR 2 Təsdiq Kodu Portalı</span>
+              <span className="hidden sm:block text-[11px] text-gray-400 font-medium">GTA 5, RDR 2 & GTA 4 Təsdiq Kodu Portalı</span>
             </div>
           </Link>
 

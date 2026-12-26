@@ -17,7 +17,7 @@ export function Footer() {
               <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
               IMAP Gmail Aktivdir
             </span>
-            <span>GTA V & RDR 2</span>
+            <span>GTA V, RDR 2 & GTA IV</span>
           </div>
         </div>
 

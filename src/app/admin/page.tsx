@@ -30,6 +30,20 @@ import {
   Clock
 } from 'lucide-react';
 
+type GameId = 'GTA5' | 'RDR2' | 'GTA4';
+
+const GAME_NAMES: Record<GameId, string> = {
+  GTA5: 'Grand Theft Auto V',
+  RDR2: 'Red Dead Redemption 2',
+  GTA4: 'Grand Theft Auto IV',
+};
+
+const GAME_SHORT_NAMES: Record<GameId, string> = {
+  GTA5: 'GTA V',
+  RDR2: 'RDR 2',
+  GTA4: 'GTA IV',
+};
+
 export default function AdminDashboardPage() {
   const router = useRouter();
   const { user, isAdmin, isLoading } = useAuth();
@@ -46,7 +60,7 @@ export default function AdminDashboardPage() {
   const [userSearch, setUserSearch] = useState('');
 
   // App Password update state
-  const [selectedGame, setSelectedGame] = useState<'GTA5' | 'RDR2'>('GTA5');
+  const [selectedGame, setSelectedGame] = useState<GameId>('GTA5');
   const [inputEmail, setInputEmail] = useState('isayevelcan5@gmail.com');
   const [inputAppPassword, setInputAppPassword] = useState('');
   const [saveLoading, setSaveLoading] = useState(false);
@@ -55,7 +69,7 @@ export default function AdminDashboardPage() {
   // Redeem System State
   const [redeemCodes, setRedeemCodes] = useState<any[]>([]);
   const [redeemStats, setRedeemStats] = useState<any>(null);
-  const [redeemFilter, setRedeemFilter] = useState<'ALL' | 'GTA5' | 'RDR2' | 'UNUSED' | 'USED'>('ALL');
+  const [redeemFilter, setRedeemFilter] = useState<'ALL' | GameId | 'UNUSED' | 'USED'>('ALL');
   const [redeemSearch, setRedeemSearch] = useState('');
   
   // GTA 5 Generator
@@ -66,7 +80,11 @@ export default function AdminDashboardPage() {
   const [rdrCustomerName, setRdrCustomerName] = useState('');
   const [rdrInitials, setRdrInitials] = useState('');
 
-  const [generatingGame, setGeneratingGame] = useState<'GTA5' | 'RDR2' | null>(null);
+  // GTA 4 Generator
+  const [gta4CustomerName, setGta4CustomerName] = useState('');
+  const [gta4Initials, setGta4Initials] = useState('');
+
+  const [generatingGame, setGeneratingGame] = useState<GameId | null>(null);
   const [latestGeneratedCode, setLatestGeneratedCode] = useState<any | null>(null);
   const [copiedCodeId, setCopiedCodeId] = useState<string | null>(null);
   const [copiedMsgId, setCopiedMsgId] = useState<string | null>(null);
@@ -163,10 +181,12 @@ export default function AdminDashboardPage() {
     }
   }, [isAdmin, isLoading, router]);
 
-  const handleGenerateRedeem = async (game: 'GTA5' | 'RDR2') => {
+  const handleGenerateRedeem = async (game: GameId) => {
     setGeneratingGame(game);
-    const customerName = game === 'GTA5' ? gtaCustomerName : rdrCustomerName;
-    const initials = game === 'GTA5' ? gtaInitials : rdrInitials;
+    const customerName =
+      game === 'GTA5' ? gtaCustomerName : game === 'RDR2' ? rdrCustomerName : gta4CustomerName;
+    const initials =
+      game === 'GTA5' ? gtaInitials : game === 'RDR2' ? rdrInitials : gta4Initials;
 
     try {
       const res = await fetch('/api/admin/redeem-codes', {
@@ -185,14 +205,18 @@ export default function AdminDashboardPage() {
           unused: (prev?.unused || 0) + 1,
           gta5Count: game === 'GTA5' ? (prev?.gta5Count || 0) + 1 : prev?.gta5Count || 0,
           rdr2Count: game === 'RDR2' ? (prev?.rdr2Count || 0) + 1 : prev?.rdr2Count || 0,
+          gta4Count: game === 'GTA4' ? (prev?.gta4Count || 0) + 1 : prev?.gta4Count || 0,
         }));
 
         if (game === 'GTA5') {
           setGtaCustomerName('');
           setGtaInitials('');
-        } else {
+        } else if (game === 'RDR2') {
           setRdrCustomerName('');
           setRdrInitials('');
+        } else {
+          setGta4CustomerName('');
+          setGta4Initials('');
         }
       } else {
         alert(data.error || 'Kod yaratmaq mümkün olmadı');
@@ -226,7 +250,7 @@ export default function AdminDashboardPage() {
   };
 
   const handleCopyWhatsAppMessage = (codeItem: any) => {
-    const gameName = codeItem.game === 'GTA5' ? 'Grand Theft Auto V' : 'Red Dead Redemption 2';
+    const gameName = GAME_NAMES[codeItem.game as GameId] || codeItem.game;
     const msg = `Salam${codeItem.customerName ? ` ${codeItem.customerName}` : ''}! 🎮 SteamBazari ${gameName} Guard üçün aktivasiya (Redeem) kodunuz: *${codeItem.code}*\n\nSayta daxil olaraq (https://steambazariguard.netlify.app) oyunu aktivləşdirib Rockstar Guard kodunuzu ala bilərsiniz.`;
     navigator.clipboard.writeText(msg);
     setCopiedMsgId(codeItem.id);
@@ -300,13 +324,11 @@ export default function AdminDashboardPage() {
     const matchesFilter =
       redeemFilter === 'ALL'
         ? true
-        : redeemFilter === 'GTA5'
-        ? c.game === 'GTA5'
-        : redeemFilter === 'RDR2'
-        ? c.game === 'RDR2'
         : redeemFilter === 'UNUSED'
         ? !c.isUsed
-        : c.isUsed;
+        : redeemFilter === 'USED'
+        ? c.isUsed
+        : c.game === redeemFilter;
 
     const matchesSearch =
       !redeemSearch ||
@@ -346,7 +368,7 @@ export default function AdminDashboardPage() {
             SteamBazari Guard & Redeem İdarəetməsi
           </h1>
           <p className="text-[11px] sm:text-xs text-gray-400">
-            GTA 5 və RDR 2 üçün Redeem kod generatoru, müştəri şifrələri və Gmail tənzimləmələri
+            GTA 5, RDR 2 və GTA 4 üçün Redeem kod generatoru, müştəri şifrələri və Gmail tənzimləmələri
           </p>
         </div>
 
@@ -403,7 +425,7 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* ======================================================== */}
-      {/* SECTION 1: REDEEM CODE GENERATOR (SEPARATE GTA 5 & RDR 2) */}
+      {/* SECTION 1: REDEEM CODE GENERATOR (SEPARATE GTA 5, RDR 2 & GTA 4) */}
       {/* ======================================================== */}
       <div className="space-y-4 sm:space-y-6">
         
@@ -414,7 +436,7 @@ export default function AdminDashboardPage() {
               <span>Redeem Kod Generatoru</span>
             </h2>
             <p className="text-xs text-gray-400">
-              GTA 5 və RDR 2 üçün müştərinin adının baş hərfləri ilə xüsusi Redeem kodları yaradın.
+              GTA 5, RDR 2 və GTA 4 üçün müştərinin adının baş hərfləri ilə xüsusi Redeem kodları yaradın.
             </p>
           </div>
         </div>
@@ -426,7 +448,7 @@ export default function AdminDashboardPage() {
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400 flex-shrink-0" />
                 <span className="text-xs sm:text-sm font-extrabold text-white">
-                  Yeni Redeem Kodu Yaradıldı! ({latestGeneratedCode.game === 'GTA5' ? 'GTA V' : 'RDR 2'})
+                  Yeni Redeem Kodu Yaradıldı! ({GAME_SHORT_NAMES[latestGeneratedCode.game as GameId] || latestGeneratedCode.game})
                 </span>
                 {latestGeneratedCode.customerName && (
                   <span className="text-xs text-gray-400 truncate">
@@ -483,8 +505,8 @@ export default function AdminDashboardPage() {
           </div>
         )}
 
-        {/* 2 Separate Generator Cards (GTA 5 & RDR 2) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* 3 Separate Generator Cards (GTA 5, RDR 2 & GTA 4) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           
           {/* CARD 1: GTA 5 GENERATOR */}
           <div className="p-6 rounded-3xl bg-[#111119] border border-red-900/40 space-y-5 shadow-xl relative overflow-hidden">
@@ -628,6 +650,77 @@ export default function AdminDashboardPage() {
             </div>
           </div>
 
+          {/* CARD 3: GTA 4 GENERATOR */}
+          <div className="p-6 rounded-3xl bg-[#111119] border border-sky-900/40 space-y-5 shadow-xl relative overflow-hidden">
+            <div className="flex items-center justify-between pb-3 border-b border-[#202030]">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-sky-600/20 text-sky-400 border border-sky-500/30 flex items-center justify-center font-black text-xs">
+                  GTA4
+                </div>
+                <div>
+                  <h3 className="text-base font-extrabold text-white">Grand Theft Auto IV</h3>
+                  <p className="text-[11px] text-gray-400">GTA 4 üçün Redeem Kodu Yarat</p>
+                </div>
+              </div>
+              <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-sky-600/20 text-sky-400 border border-sky-500/30">
+                GTA IV
+              </span>
+            </div>
+
+            <div className="space-y-3.5">
+              <div>
+                <label className="block text-xs font-semibold text-gray-300 mb-1">
+                  Müştərinin Adı və Soyadı
+                </label>
+                <input
+                  type="text"
+                  value={gta4CustomerName}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setGta4CustomerName(val);
+                    setGta4Initials(calculateInitials(val));
+                  }}
+                  placeholder="Məs: Orxan Məmmədov"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#171724] border border-[#28283c] text-xs text-white focus:outline-none focus:border-sky-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gray-300 mb-1">
+                  Baş Hərflər (Bütün Latın və Azərbaycan hərfləri qəbul olunur)
+                </label>
+                <div className="flex items-center gap-3">
+                  <input
+                    type="text"
+                    maxLength={6}
+                    value={gta4Initials}
+                    onChange={(e) => setGta4Initials(toAzeriUpper(e.target.value))}
+                    placeholder="OM"
+                    className="w-28 px-3.5 py-2.5 rounded-xl bg-[#171724] border border-[#28283c] text-xs font-mono font-bold text-center text-sky-400 focus:outline-none focus:border-sky-500"
+                  />
+                  <span className="text-xs text-gray-500 font-mono">
+                    Nümunə: <strong className="text-gray-300">{gta4Initials || 'OM'}-GTA4-XXXX</strong>
+                  </span>
+                </div>
+              </div>
+
+              <button
+                onClick={() => handleGenerateRedeem('GTA4')}
+                disabled={generatingGame === 'GTA4'}
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-500 hover:to-blue-600 text-white shadow-lg shadow-sky-950 transition-all disabled:opacity-50"
+              >
+                {generatingGame === 'GTA4' ? (
+                  <RefreshCw className="w-4 h-4 animate-spin" />
+                ) : (
+                  <>
+                    <Key className="w-4 h-4" />
+                    <span>GTA 4 Kodu Yarat</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+
         </div>
 
         {/* REDEEM CODES TABLE WITH FILTERS */}
@@ -662,6 +755,7 @@ export default function AdminDashboardPage() {
               { id: 'ALL', label: `Hamısı (${redeemCodes.length})` },
               { id: 'GTA5', label: `GTA 5 (${redeemStats?.gta5Count || 0})` },
               { id: 'RDR2', label: `RDR 2 (${redeemStats?.rdr2Count || 0})` },
+              { id: 'GTA4', label: `GTA 4 (${redeemStats?.gta4Count || 0})` },
               { id: 'UNUSED', label: `İstifadə Edilməyib (${redeemStats?.unused || 0})` },
               { id: 'USED', label: `İstifadə Edilib (${redeemStats?.used || 0})` },
             ].map((f) => (
@@ -682,7 +776,7 @@ export default function AdminDashboardPage() {
           {/* Table */}
           {filteredRedeemCodes.length === 0 ? (
             <div className="py-12 text-center text-xs text-gray-500">
-              Heç bir Redeem kod tapılmadı. Yuxarıdan GTA 5 və ya RDR 2 üçün yeni kod yarada bilərsiniz.
+              Heç bir Redeem kod tapılmadı. Yuxarıdan GTA 5, RDR 2 və ya GTA 4 üçün yeni kod yarada bilərsiniz.
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -710,10 +804,12 @@ export default function AdminDashboardPage() {
                           className={`px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider ${
                             item.game === 'GTA5'
                               ? 'bg-red-600/20 text-red-400 border border-red-500/30'
-                              : 'bg-amber-600/20 text-amber-400 border border-amber-500/30'
+                              : item.game === 'RDR2'
+                              ? 'bg-amber-600/20 text-amber-400 border border-amber-500/30'
+                              : 'bg-sky-600/20 text-sky-400 border border-sky-500/30'
                           }`}
                         >
-                          {item.game === 'GTA5' ? 'GTA V' : 'RDR 2'}
+                          {GAME_SHORT_NAMES[item.game as GameId] || item.game}
                         </span>
                       </td>
                       <td className="px-4 py-3">
@@ -892,7 +988,11 @@ export default function AdminDashboardPage() {
                               <span
                                 key={g}
                                 className={`px-1.5 py-0.5 rounded text-[10px] font-black ${
-                                  g === 'GTA5' ? 'bg-red-600/20 text-red-400' : 'bg-amber-600/20 text-amber-400'
+                                  g === 'GTA5'
+                                    ? 'bg-red-600/20 text-red-400'
+                                    : g === 'RDR2'
+                                    ? 'bg-amber-600/20 text-amber-400'
+                                    : 'bg-sky-600/20 text-sky-400'
                                 }`}
                               >
                                 {g}
@@ -948,7 +1048,7 @@ export default function AdminDashboardPage() {
               <span>Gmail IMAP Qutularının Tənzimlənməsi</span>
             </h2>
             <p className="text-xs text-gray-400">
-              GTA 5 və RDR 2 üçün təsdiq kodlarının avtomatik oxunması üçün Gmail parametrləri
+              GTA 5, RDR 2 və GTA 4 üçün təsdiq kodlarının avtomatik oxunması üçün Gmail parametrləri
             </p>
           </div>
         </div>
@@ -974,14 +1074,21 @@ export default function AdminDashboardPage() {
             <select
               value={selectedGame}
               onChange={(e) => {
-                const g = e.target.value as 'GTA5' | 'RDR2';
+                const g = e.target.value as GameId;
                 setSelectedGame(g);
-                setInputEmail(g === 'GTA5' ? 'isayevelcan5@gmail.com' : 'steambazariubisoft@gmail.com');
+                setInputEmail(
+                  g === 'GTA5'
+                    ? 'isayevelcan5@gmail.com'
+                    : g === 'RDR2'
+                    ? 'steambazariubisoft@gmail.com'
+                    : 'steambazari1@gmail.com'
+                );
               }}
               className="w-full px-3.5 py-2.5 rounded-xl bg-[#171722] border border-[#28283c] text-xs font-bold text-white focus:outline-none focus:border-red-500"
             >
               <option value="GTA5">GTA V (isayevelcan5@gmail.com)</option>
               <option value="RDR2">RDR 2 (steambazariubisoft@gmail.com)</option>
+              <option value="GTA4">GTA IV (steambazari1@gmail.com)</option>
             </select>
           </div>
 

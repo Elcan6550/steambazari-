@@ -94,10 +94,10 @@ export async function GET(req: NextRequest) {
     }
 
     const { searchParams } = new URL(req.url);
-    const game = searchParams.get('game'); // "GTA5" | "RDR2" | null
+    const game = searchParams.get('game'); // "GTA5" | "RDR2" | "GTA4" | null
 
     const where: any = {};
-    if (game && (game === 'GTA5' || game === 'RDR2')) {
+    if (game && ['GTA5', 'RDR2', 'GTA4'].includes(game)) {
       where.game = game;
     }
 
@@ -112,6 +112,7 @@ export async function GET(req: NextRequest) {
     const unused = total - used;
     const gta5Count = await prisma.redeemCode.count({ where: { game: 'GTA5' } });
     const rdr2Count = await prisma.redeemCode.count({ where: { game: 'RDR2' } });
+    const gta4Count = await prisma.redeemCode.count({ where: { game: 'GTA4' } });
 
     return NextResponse.json({
       codes,
@@ -121,6 +122,7 @@ export async function GET(req: NextRequest) {
         unused,
         gta5Count,
         rdr2Count,
+        gta4Count,
       },
     });
   } catch (error: any) {
@@ -150,12 +152,12 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const game = (body.game || 'GTA5').toUpperCase() as 'GTA5' | 'RDR2';
+    const game = (body.game || 'GTA5').toUpperCase() as 'GTA5' | 'RDR2' | 'GTA4';
     const customerName = (body.customerName || '').trim();
     let rawInitials = toAzeriUpper(body.initials || '').trim();
 
-    if (!['GTA5', 'RDR2'].includes(game)) {
-      return NextResponse.json({ error: 'Oyun GTA5 və ya RDR2 olmalıdır' }, { status: 400 });
+    if (!['GTA5', 'RDR2', 'GTA4'].includes(game)) {
+      return NextResponse.json({ error: 'Oyun GTA5, RDR2 və ya GTA4 olmalıdır' }, { status: 400 });
     }
 
     let initials = '';
@@ -165,7 +167,7 @@ export async function POST(req: NextRequest) {
       initials = cleanExplicitInitials(rawInitials) || cleanInitials(customerName);
     }
 
-    // Generate unique code format: EI-GTA5-7K9P or NQ-RDR2-4W8M
+    // Generate unique code format: EI-GTA5-7K9P, NQ-RDR2-4W8M or Əİ-GTA4-7K9P
     let uniqueCode = '';
     let exists = true;
     let attempts = 0;

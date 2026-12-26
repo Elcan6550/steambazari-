@@ -5,6 +5,12 @@ import { getLatestGuardCode, GAME_ACCOUNTS } from '@/lib/gmail-imap';
 
 export const dynamic = 'force-dynamic';
 
+const GAME_NAMES: Record<string, string> = {
+  GTA5: 'Grand Theft Auto V',
+  RDR2: 'Red Dead Redemption 2',
+  GTA4: 'Grand Theft Auto IV',
+};
+
 export async function POST(req: NextRequest) {
   try {
     const session = await getSessionFromRequest(req);
@@ -16,11 +22,11 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const game = (body.game || 'GTA5').toUpperCase() as 'GTA5' | 'RDR2';
+    const game = (body.game || 'GTA5').toUpperCase() as 'GTA5' | 'RDR2' | 'GTA4';
 
     if (!GAME_ACCOUNTS[game]) {
       return NextResponse.json(
-        { error: 'Düzgün oyun seçilməyib (GTA5 və ya RDR2)' },
+        { error: 'Düzgün oyun seçilməyib (GTA5, RDR2 və ya GTA4)' },
         { status: 400 }
       );
     }
@@ -35,9 +41,7 @@ export async function POST(req: NextRequest) {
       if (!unlocked.includes(game)) {
         return NextResponse.json(
           {
-            error: `${
-              game === 'GTA5' ? 'Grand Theft Auto V' : 'Red Dead Redemption 2'
-            } oyunu hesabınızda aktiv deyil. Zəhmət olmasa Redeem kodunu daxil edərək oyunu aktivləşdirin.`,
+            error: `${GAME_NAMES[game]} oyunu hesabınızda aktiv deyil. Zəhmət olmasa Redeem kodunu daxil edərək oyunu aktivləşdirin.`,
             requiresRedeem: true,
             game,
           },
@@ -60,7 +64,7 @@ export async function POST(req: NextRequest) {
           game,
           targetEmail: account.email,
           code: result.code,
-          subject: result.subject || 'Rockstar / Steam Guard Kodu',
+          subject: result.subject || 'Rockstar Games Guard Kodu',
           sender: result.sender || 'Rockstar Support',
           status: 'SUCCESS',
           ipAddress,

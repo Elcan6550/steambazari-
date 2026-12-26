@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const gameKey = game.toUpperCase() as 'GTA5' | 'RDR2';
+    const gameKey = game.toUpperCase() as 'GTA5' | 'RDR2' | 'GTA4';
     const acc = GAME_ACCOUNTS[gameKey];
 
     if (!acc) {

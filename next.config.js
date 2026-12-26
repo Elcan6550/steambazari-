@@ -27,6 +27,8 @@ const nextConfig = {
     GTA5_GMAIL_PASS: process.env.GTA5_GMAIL_PASS || 'ghno vozk fxnt xrbo',
     RDR2_GMAIL_USER: process.env.RDR2_GMAIL_USER || 'steambazariubisoft@gmail.com',
     RDR2_GMAIL_PASS: process.env.RDR2_GMAIL_PASS || 'upil cavr eoqt avku',
+    GTA4_GMAIL_USER: process.env.GTA4_GMAIL_USER || 'steambazari1@gmail.com',
+    GTA4_GMAIL_PASS: process.env.GTA4_GMAIL_PASS || 'bxtidifeiybwmqnr',
     ADMIN_DEFAULT_EMAIL: process.env.ADMIN_DEFAULT_EMAIL || 'admin@steambazari.az',
     ADMIN_DEFAULT_PASSWORD: process.env.ADMIN_DEFAULT_PASSWORD || 'AdminSecurePassword2026!',
   },

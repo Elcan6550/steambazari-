@@ -69,20 +69,25 @@ async function runTests() {
   assert(decryptText(enc) === testSecret, 'Şifrə açılması orijinal mətnlə 100% eynidir');
 
   // Test 2: Accounts mapping
-  console.log('\nTEST QURUPU 2: GTA 5 və RDR 2 Gmail Tənzimləmələri');
+  console.log('\nTEST QURUPU 2: GTA 5, RDR 2 və GTA 4 Gmail Tənzimləmələri');
   const gta5Config = await prisma.gmailConfig.findUnique({ where: { game: 'GTA5' } });
   assert(gta5Config !== null, 'GTA 5 konfiqurasiyası bazada mövcuddur');
   assert(gta5Config.email === 'isayevelcan5@gmail.com', 'GTA 5 emaili isayevelcan5@gmail.com olaraq qeyd edilib');
 
   const rdr2Config = await prisma.gmailConfig.findUnique({ where: { game: 'RDR2' } });
   assert(rdr2Config !== null, 'RDR 2 konfiqurasiyası bazada mövcuddur');
-  assert(rdr2Config.email === 'steambazari.rdr2@gmail.com', 'RDR 2 emaili steambazari.rdr2@gmail.com olaraq qeyd edilib');
+  assert(rdr2Config.email === 'steambazariubisoft@gmail.com', 'RDR 2 emaili steambazariubisoft@gmail.com olaraq qeyd edilib');
 
-  // Test 3: Guard Code Regex Extraction
-  console.log('\nTEST QURUPU 3: Steam & Rockstar Guard Kodlarının Aşkar Edilməsi');
-  const sampleSteamEmail = 'Hello, your Steam Guard code is HX79K to login.';
-  const steamMatch = sampleSteamEmail.match(/\b([A-Z0-9]{5})\b/);
-  assert(steamMatch && steamMatch[1] === 'HX79K', '5-simvollu Steam Guard kodu (HX79K) məktubdan uğurla aşkar edildi');
+  const gta4Config = await prisma.gmailConfig.findUnique({ where: { game: 'GTA4' } });
+  assert(gta4Config !== null, 'GTA 4 konfiqurasiyası bazada mövcuddur');
+  assert(gta4Config.email === 'steambazari1@gmail.com', 'GTA 4 emaili steambazari1@gmail.com olaraq qeyd edilib');
+
+  // Test 3: Rockstar-only Guard Code Extraction
+  console.log('\nTEST QURUPU 3: Yalnız Rockstar Guard Kodlarının Aşkar Edilməsi');
+  const isRockstarSender = (from) => /rockstar|social club/i.test(from || '');
+  assert(!isRockstarSender('"Steam Destek" <noreply@steampowered.com>'), 'Steam göndərənindən gələn məktublar rədd edilir');
+  assert(!isRockstarSender('"Ubisoft" <noreply@ubisoft.com>'), 'Ubisoft göndərənindən gələn məktublar rədd edilir');
+  assert(isRockstarSender('"Rockstar Games" <no-reply@rockstargames.com>'), 'Rockstar Games göndərəni qəbul edilir');
 
   const sampleRockstarEmail = `
     Rockstar Games

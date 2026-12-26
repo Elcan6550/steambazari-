@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
     }
 
     if (session.role === 'ADMIN') {
-      return NextResponse.json({ unlockedGames: ['GTA5', 'RDR2'], isAdmin: true });
+      return NextResponse.json({ unlockedGames: ['GTA5', 'RDR2', 'GTA4'], isAdmin: true });
     }
 
     const user = await prisma.user.findUnique({
@@ -112,7 +112,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'İstifadəçi tapılmadı' }, { status: 404 });
     }
 
-    const gameName = redeemRecord.game === 'GTA5' ? 'Grand Theft Auto V' : 'Red Dead Redemption 2';
+    const GAME_NAMES: Record<string, string> = {
+      GTA5: 'Grand Theft Auto V',
+      RDR2: 'Red Dead Redemption 2',
+      GTA4: 'Grand Theft Auto IV',
+    };
+    const gameName = GAME_NAMES[redeemRecord.game] || redeemRecord.game;
 
     if (user.unlockedGames.includes(redeemRecord.game)) {
       return NextResponse.json(
